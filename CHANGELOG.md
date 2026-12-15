@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 
+## [0.6.1] - 2026-12-15
+
+### Fixed
+
+- Rate data loads when `serde_json` is built with `arbitrary_precision`
+
 ## [0.6.0] - 2026-12-15
 
 ### Added

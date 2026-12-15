@@ -313,18 +313,16 @@ fn deserialize_rate<'de, D>(deserializer: D) -> Result<Option<f64>, D::Error>
 where
     D: Deserializer<'de>,
 {
-    #[derive(Deserialize)]
-    #[serde(untagged)]
-    enum RateValue {
-        Number(f64),
-        Boolean(bool),
-    }
-
-    match Option::<RateValue>::deserialize(deserializer)? {
-        Some(RateValue::Number(rate)) => Ok(Some(rate)),
-        Some(RateValue::Boolean(false)) => Ok(None),
-        Some(RateValue::Boolean(true)) => Ok(None),
-        None => Ok(None),
+    // An untagged enum can't read numbers when serde_json's `arbitrary_precision` is enabled
+    match serde_json::Value::deserialize(deserializer)? {
+        serde_json::Value::Null | serde_json::Value::Bool(_) => Ok(None),
+        serde_json::Value::Number(rate) => rate
+            .as_f64()
+            .map(Some)
+            .ok_or_else(|| serde::de::Error::custom("rate is not a valid number")),
+        other => Err(serde::de::Error::custom(format!(
+            "expected a number, boolean or null, got {other}"
+        ))),
     }
 }
 
@@ -470,6 +468,28 @@ pub struct TaxRate {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn parses_numeric_boolean_null_and_missing_rates() {
+        let json = r#"{
+            "type": "vat",
+            "currency": "EUR",
+            "standard_rate": 0.2,
+            "reduced_rate": 0.1,
+            "reduced_rate_alt": false,
+            "super_reduced_rate": null
+        }"#;
+        let country: Country = serde_json::from_str(json).expect("country should parse");
+
+        assert_eq!(country.reduced_rate, Some(0.1));
+        assert_eq!(country.reduced_rate_alt, None);
+        assert_eq!(country.super_reduced_rate, None);
+        assert_eq!(country.parking_rate, None);
+
+        let invalid =
+            r#"{"type": "vat", "currency": "EUR", "standard_rate": 0.2, "reduced_rate": "0.1"}"#;
+        assert!(serde_json::from_str::<Country>(invalid).is_err());
+    }
 
     #[test]
     fn parses_country_with_source_and_foreign_seller_digital() {
