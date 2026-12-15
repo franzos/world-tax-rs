@@ -1,1028 +1,2625 @@
 {
-  "AE": {
-    "type": "vat",
-    "currency": "AED",
-    "standard_rate": 0.05
-  },
   "AD": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.045
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.045,
+    "type": "vat"
+  },
+  "AE": {
+    "currency": "AED",
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2018-01-01",
+        "url": "https://tax.gov.ae/en/taxes/Vat/vat.topics/registration.for.vat.aspx"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.05,
+    "type": "vat"
   },
   "AI": {
-    "type": "gst",
     "currency": "XCD",
-    "standard_rate": 0.13
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.13,
+    "type": "gst"
   },
   "AL": {
-    "type": "vat",
     "currency": "ALL",
-    "standard_rate": 0.2
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
   },
   "AM": {
-    "type": "vat",
     "currency": "AMD",
-    "standard_rate": 0.2
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2021-11-17",
+        "url": "https://www.arlis.am/en/acts/205620"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
   },
   "AO": {
-    "type": "vat",
     "currency": "AOA",
-    "standard_rate": 0.14
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.14,
+    "type": "vat"
   },
   "AR": {
-    "type": "vat",
     "currency": "ARS",
-    "standard_rate": 0.21
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.21,
+    "type": "vat"
   },
   "AT": {
-    "type": "vat",
     "currency": "EUR",
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
+    "reduced_rate": 0.13,
+    "reduced_rate_alt": 0.1,
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
     "standard_rate": 0.2,
-    "reduced_rate": 0.1,
-    "reduced_rate_alt": 0.13,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.12,
-    "vat_name": "Umsatzsteuer",
-    "vat_abbr": "USt"
+    "super_reduced_rate": 0.049,
+    "type": "vat"
   },
   "AU": {
-    "type": "gst",
     "currency": "AUD",
-    "standard_rate": 0.1
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2017-07-01",
+        "url": "https://business.gov.au/finance/tax/international-tax"
+      },
+      "threshold": "AUD 75,000 GST turnover from Australia-connected sales (12 months)"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.1,
+    "type": "gst"
   },
   "AW": {
-    "type": "vat",
     "currency": "AWG",
-    "standard_rate": 0.125
+    "source": {
+      "effective": "2023-01-01",
+      "url": "https://impuesto.aw/hoeveel-bbo-en-bavp-moet-u-betalen"
+    },
+    "standard_rate": 0.07,
+    "type": "vat"
+  },
+  "AX": {
+    "currency": "EUR",
+    "source": {
+      "effective": "2024-09-01",
+      "url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48654/ahvenanmaan-veroraja--arvonlisaverotuksessa3/"
+    },
+    "standard_rate": 0.255,
+    "type": "vat"
   },
   "AZ": {
-    "type": "vat",
     "currency": "AZN",
-    "standard_rate": 0.18
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "BA": {
-    "type": "vat",
     "currency": "BAM",
-    "standard_rate": 0.17
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.17,
+    "type": "vat"
   },
   "BB": {
-    "type": "vat",
     "currency": "BBD",
-    "standard_rate": 0.175
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.175,
+    "type": "vat"
+  },
+  "BD": {
+    "currency": "BDT",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://nbr.gov.bd/uploads/acts/18.pdf"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "BE": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.21,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
+    "parking_rate": 0.12,
     "reduced_rate": 0.12,
     "reduced_rate_alt": 0.06,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.12,
-    "vat_name": "Taxe sur la valeur ajout\u00e9e",
-    "vat_abbr": "TVA/BTW"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.21,
+    "type": "vat"
+  },
+  "BF": {
+    "currency": "XOF",
+    "reduced_rate": 0.1,
+    "source": {
+      "effective": "2025-01-01",
+      "url": "https://www.assembleenationale.bf/storage/Loi/FU4cnAqfHyREj0BsvgaPYtIa7qTRtT8piMrO4EIN.pdf"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "BG": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.2,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.09,
-    "reduced_rate_alt": 0.0,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Dana Dobavena Stoynost",
-    "vat_abbr": "DDS"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
   },
   "BH": {
-    "type": "vat",
     "currency": "BHD",
-    "standard_rate": 0.05
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2019-01-01",
+        "url": "https://www.lloc.gov.bh/Legislation/HTM/L4818"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.1,
+    "type": "vat"
+  },
+  "BI": {
+    "currency": "BIF",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.obr.bi/index.php/2-non-categorise?start=76"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
+  },
+  "BL": {
+    "currency": "EUR",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.comstbarth.fr/in/rest/annotationSVC/Attachment/attach_cmsUpload_a687c0be-3095-4dfc-8921-f4a19be57d68"
+    },
+    "standard_rate": 0,
+    "type": "none"
+  },
+  "BM": {
+    "currency": "BMD",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.gov.bm/taxes-business-bermuda"
+    },
+    "standard_rate": 0,
+    "type": "none"
+  },
+  "BN": {
+    "currency": "BND",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.mfa.gov.bn/australia-canberra/SitePages/businessinbrunei.aspx"
+    },
+    "standard_rate": 0,
+    "type": "none"
   },
   "BO": {
-    "type": "vat",
     "currency": "BOB",
-    "standard_rate": 0.1494
-  },
-  "BR": {
-    "type": "vat",
-    "currency": "BRL",
-    "standard_rate": 0.17
+    "source": {
+      "effective": "1986-05-20",
+      "url": "https://www.impuestos.gob.bo/wp-content/uploads/2026/09/1.-LEY-N%C2%B0-843-08-26.pdf"
+    },
+    "standard_rate": 0.13,
+    "type": "vat"
   },
   "BS": {
-    "type": "vat",
     "currency": "BSD",
-    "standard_rate": 0.12
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2019-07-01",
+        "url": "https://inlandrevenue.finance.gov.bs/wp-content/uploads/2024/11/Value-Added-Tax-Act.pdf"
+      }
+    },
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://inlandrevenue.finance.gov.bs/value-added-tax/about-vat/"
+    },
+    "standard_rate": 0.1,
+    "type": "vat"
+  },
+  "BT": {
+    "currency": "BTN",
+    "source": {
+      "effective": "2026-01-01",
+      "url": "https://www.drc.gov.bt/wp-content/uploads/2026/02/Frequently-Asked-Questions-3.pdf"
+    },
+    "standard_rate": 0.05,
+    "type": "gst"
   },
   "BW": {
-    "type": "vat",
     "currency": "BWP",
-    "standard_rate": 0.14
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.14,
+    "type": "vat"
   },
   "BY": {
-    "type": "vat",
     "currency": "BYN",
-    "standard_rate": 0.2
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
+  },
+  "BZ": {
+    "currency": "BZD",
+    "source": {
+      "effective": "2011-12-31",
+      "url": "https://media.bts.gov.bz/uploads/General_Sales_Tax_Act_2011_f573a52314.pdf"
+    },
+    "standard_rate": 0.125,
+    "type": "gst"
   },
   "CA": {
-    "type": "gst",
     "currency": "CAD",
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2021-07-01",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/digital-economy-gsthst/find-out-need-register/cross-border-threshold-amounts.html"
+      },
+      "threshold": "CAD 30,000 of taxable supplies of digital products/services to Canadian consumers in any 12 months"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
     "standard_rate": 0.05,
     "states": {
+      "CA-AB": {
+        "source": {
+          "effective": "2013-04-01",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html"
+        },
+        "standard_rate": 0,
+        "type": "gst"
+      },
       "CA-BC": {
+        "source": {
+          "effective": "2013-04-01",
+          "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst"
+        },
         "standard_rate": 0.07,
         "type": "pst"
       },
       "CA-MB": {
+        "source": {
+          "effective": "2019-07-01",
+          "url": "https://www.gov.mb.ca/finance/taxation/taxes/retail.html"
+        },
         "standard_rate": 0.07,
         "type": "pst"
       },
       "CA-NB": {
-        "standard_rate": 0.1,
+        "source": {
+          "effective": "2016-10-01",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html"
+        },
+        "standard_rate": 0.15,
         "type": "hst"
       },
       "CA-NL": {
-        "standard_rate": 0.1,
+        "source": {
+          "effective": "2016-07-01",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html"
+        },
+        "standard_rate": 0.15,
         "type": "hst"
       },
       "CA-NS": {
-        "standard_rate": 0.09,
+        "source": {
+          "effective": "2025-04-01",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html"
+        },
+        "standard_rate": 0.14,
         "type": "hst"
       },
+      "CA-NT": {
+        "source": {
+          "effective": "2013-04-01",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html"
+        },
+        "standard_rate": 0,
+        "type": "gst"
+      },
+      "CA-NU": {
+        "source": {
+          "effective": "2013-04-01",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html"
+        },
+        "standard_rate": 0,
+        "type": "gst"
+      },
       "CA-ON": {
-        "standard_rate": 0.08,
+        "source": {
+          "effective": "2013-04-01",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html"
+        },
+        "standard_rate": 0.13,
         "type": "hst"
       },
       "CA-PE": {
-        "standard_rate": 0.1,
+        "source": {
+          "effective": "2016-10-01",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html"
+        },
+        "standard_rate": 0.15,
         "type": "hst"
       },
       "CA-QC": {
+        "source": {
+          "effective": "2013-01-01",
+          "url": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/basic-rules-for-applying-the-gsthst-and-qst/tables-of-gst-and-qst-rates/"
+        },
         "standard_rate": 0.09975,
         "type": "qst"
       },
       "CA-SK": {
+        "source": {
+          "effective": "2017-03-23",
+          "url": "https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax"
+        },
         "standard_rate": 0.06,
         "type": "pst"
+      },
+      "CA-YT": {
+        "source": {
+          "effective": "2013-04-01",
+          "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html"
+        },
+        "standard_rate": 0,
+        "type": "gst"
       }
-    }
+    },
+    "type": "gst"
+  },
+  "CG": {
+    "currency": "XAF",
+    "levies": [
+      {
+        "base": "tax",
+        "name": "Centimes additionnels",
+        "rate": 0.05,
+        "source": {
+          "effective": "2023-12-29",
+          "url": "https://www.sgg.cg/JO/2023/congo-jo-2023-06-sp.pdf"
+        }
+      }
+    ],
+    "reduced_rate": 0.05,
+    "source": {
+      "effective": "2023-12-29",
+      "url": "https://www.sgg.cg/JO/2023/congo-jo-2023-06-sp.pdf"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "CH": {
-    "type": "vat",
     "currency": "CHF",
-    "standard_rate": 0.081
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2018-01-01",
+        "url": "https://www.estv.admin.ch/en/questions-answers-vat"
+      },
+      "threshold": "CHF 100,000 worldwide turnover per year"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.081,
+    "type": "vat"
+  },
+  "CI": {
+    "currency": "XOF",
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2022-01-01",
+        "url": "https://www.dgi.gouv.ci/assets/documents/note_explicative_03949_version_anglaise.pdf"
+      }
+    },
+    "reduced_rate": 0.09,
+    "source": {
+      "effective": "2025-12-19",
+      "url": "https://www.fne.dgi.gouv.ci/uploads/communiques/pdf_696e12da46ae5_COMMUNIQUE_TAUX_REDUIT.pdf"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
+  },
+  "CK": {
+    "currency": "NZD",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.cookislands.gov.ck/images/documents/RMD_Docs/Guides/VAT_-_Quick_reference_guide.pdf"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "CL": {
-    "type": "vat",
     "currency": "CLP",
-    "standard_rate": 0.19
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2020-06-01",
+        "url": "https://www.sii.cl/vat/index.html"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.19,
+    "type": "vat"
+  },
+  "CM": {
+    "currency": "XAF",
+    "levies": [
+      {
+        "base": "tax",
+        "name": "CAC",
+        "rate": 0.1,
+        "source": {
+          "effective": "2026-12-08",
+          "url": "https://www.impots.cm/sites/default/files/documents/FICHE%20TVA.pdf"
+        }
+      }
+    ],
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.impots.cm/sites/default/files/documents/FICHE%20TVA.pdf"
+    },
+    "standard_rate": 0.175,
+    "type": "vat"
   },
   "CN": {
-    "type": "vat",
     "currency": "CNY",
-    "standard_rate": 0.13
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.13,
+    "type": "vat"
   },
   "CO": {
-    "type": "vat",
     "currency": "COP",
-    "standard_rate": 0.19
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2018-07-01",
+        "url": "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0051_2018.htm"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.19,
+    "type": "vat"
   },
   "CR": {
-    "type": "vat",
     "currency": "CRC",
-    "standard_rate": 0.13
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.13,
+    "type": "vat"
+  },
+  "CV": {
+    "currency": "CVE",
+    "source": {
+      "effective": "2004-01-01",
+      "url": "https://www.mf.gov.cv/documents/54571/591130/IVA.pdf"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "CW": {
-    "type": "vat",
     "currency": "ANG",
-    "standard_rate": 0.06
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.06,
+    "type": "vat"
   },
   "CY": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.19,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.09,
     "reduced_rate_alt": 0.05,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Foros prostithemenis axias",
-    "vat_abbr": "FPA"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.19,
+    "super_reduced_rate": 0.03,
+    "type": "vat"
   },
   "CZ": {
-    "type": "vat",
-    "currency": "EUR",
-    "standard_rate": 0.21,
+    "currency": "CZK",
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.12,
-    "reduced_rate_alt": 0.0,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Dani z pridane hotnoty",
-    "vat_abbr": "DPH"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.21,
+    "type": "vat"
   },
   "DE": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.19,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.07,
-    "reduced_rate_alt": 0.0,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Umsatzsteuer",
-    "vat_abbr": "USt"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.19,
+    "type": "vat"
   },
   "DK": {
-    "type": "vat",
-    "currency": "EUR",
+    "currency": "DKK",
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
     "standard_rate": 0.25,
-    "reduced_rate": 0.0,
-    "reduced_rate_alt": 0.0,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Omsaetningsavgift",
-    "vat_abbr": "MOMS"
+    "type": "vat"
+  },
+  "DM": {
+    "currency": "XCD",
+    "reduced_rate": 0.1,
+    "source": {
+      "effective": "2006-03-01",
+      "url": "https://www.ird.gov.dm/tax-laws/value-added-tax"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "DO": {
-    "type": "vat",
     "currency": "DOP",
-    "standard_rate": 0.18
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "DZ": {
-    "type": "vat",
     "currency": "DZD",
-    "standard_rate": 0.19
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.19,
+    "type": "vat"
   },
   "EC": {
-    "type": "vat",
     "currency": "USD",
-    "standard_rate": 0.12
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "EE": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.24,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.13,
     "reduced_rate_alt": 0.09,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "K\u00e4ibemaks",
-    "vat_abbr": "KMKR"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.24,
+    "type": "vat"
   },
   "EG": {
-    "type": "vat",
     "currency": "EGP",
-    "standard_rate": 0.14
-  },
-  "ER": {
-    "type": "vat",
-    "currency": "ERN",
-    "standard_rate": 0.05
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2023-06-01",
+        "url": "https://www.eta.gov.eg/sites/default/files/2023-03/digital-service-guide-english.pdf"
+      },
+      "threshold": "EGP 500,000 of remote-service sales in any 12 months (professional and consultancy services: from the first sale)"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.14,
+    "type": "vat"
   },
   "ES": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.21,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.1,
-    "reduced_rate_alt": 0.0,
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.21,
     "super_reduced_rate": 0.04,
-    "parking_rate": 0.0,
-    "vat_name": "Impuesto sobre el valor a\u00f1adido",
-    "vat_abbr": "IVA"
+    "type": "vat"
+  },
+  "ET": {
+    "currency": "ETB",
+    "source": {
+      "effective": "2024-08-21",
+      "url": "https://www.mofed.gov.et/media/filer_public/af/45/af45af2f-7959-4e8b-b736-9494dda9f017/vat_proclamation_no_1341-2016_with_annex.pdf"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "FI": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.255,
-    "reduced_rate": 0.14,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
+    "reduced_rate": 0.135,
     "reduced_rate_alt": 0.1,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Arvonlis\u00e4vero",
-    "vat_abbr": "ALV"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.255,
+    "type": "vat"
+  },
+  "FJ": {
+    "currency": "FJD",
+    "source": {
+      "effective": "2025-08-01",
+      "url": "https://www.parliament.gov.fj/wp-content/uploads/2025/07/2025-2026-Budget-Supplement.pdf"
+    },
+    "standard_rate": 0.125,
+    "type": "vat"
+  },
+  "FK": {
+    "currency": "FKP",
+    "source": {
+      "effective": "2024-01-01",
+      "url": "https://www.gov.fk/taxation/wp-content/uploads/sites/25/2026/02/General_Tax_Guide_Individuals_2024_onwards.pdf"
+    },
+    "standard_rate": 0,
+    "type": "none"
+  },
+  "FO": {
+    "currency": "DKK",
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.25,
+    "type": "vat"
   },
   "FR": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.2,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.1,
     "reduced_rate_alt": 0.055,
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.2,
     "super_reduced_rate": 0.021,
-    "parking_rate": 0.0,
-    "vat_name": "Taxe sur la valeur ajout\u00e9e",
-    "vat_abbr": "TVA"
+    "type": "vat"
+  },
+  "GA": {
+    "currency": "XAF",
+    "reduced_rate": 0.1,
+    "source": {
+      "effective": "2025-12-29",
+      "url": "https://gouvernement.ga/wp-content/uploads/2026/02/Journal-Officiel_n%C2%B096-Quater-du-30-decembre-2025_LOI-FIN-2026-1.pdf"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "GB": {
-    "type": "vat",
     "currency": "GBP",
-    "standard_rate": 0.2
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2012-12-01",
+        "url": "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
   },
   "GE": {
-    "type": "vat",
     "currency": "GEL",
-    "standard_rate": 0.18
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2021-10-01",
+        "url": "https://nr.rs.ge/"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
+  },
+  "GF": {
+    "currency": "EUR",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://bofip.impots.gouv.fr/bofip/341-PGP.html"
+    },
+    "standard_rate": 0,
+    "type": "none"
+  },
+  "GG": {
+    "currency": "GBP",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.gov.gg/taxpackage"
+    },
+    "standard_rate": 0,
+    "type": "none"
   },
   "GH": {
-    "type": "vat",
     "currency": "GHS",
-    "standard_rate": 0.15
+    "levies": [
+      {
+        "base": "price",
+        "name": "NHIL",
+        "rate": 0.025,
+        "source": {
+          "effective": "2026-01-01",
+          "url": "https://gra.gov.gh/domestic-tax/tax-types/vat/"
+        }
+      },
+      {
+        "base": "price",
+        "name": "GETFund",
+        "rate": 0.025,
+        "source": {
+          "effective": "2026-01-01",
+          "url": "https://gra.gov.gh/domestic-tax/tax-types/vat/"
+        }
+      }
+    ],
+    "source": {
+      "effective": "2026-01-01",
+      "url": "https://gra.gov.gh/domestic-tax/tax-types/vat/"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
+  },
+  "GL": {
+    "currency": "DKK",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.sullissivik.gl/Emner/B_Skatter-afgifter-og-gaeld-til-det-offentlige/Afgifter/Momsrefusion_nyt-design_Original?sc_lang=da"
+    },
+    "standard_rate": 0,
+    "type": "none"
+  },
+  "GM": {
+    "currency": "GMD",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.gra.gm/domestic-faqs"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
+  },
+  "GP": {
+    "currency": "EUR",
+    "reduced_rate": 0.021,
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.impots.gouv.fr/professionnel/impots-professionnels-dom"
+    },
+    "standard_rate": 0.085,
+    "type": "vat"
+  },
+  "GQ": {
+    "currency": "XAF",
+    "reduced_rate": 0.05,
+    "source": {
+      "effective": "2024-11-19",
+      "url": "https://www.guineaecuatorialpress.com/noticias/presentacion_oficial_de_la_nueva_ley_general_tributaria_de_guinea_ecuatorial"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "GR": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.24,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
+    "parking_rate": 0.13,
     "reduced_rate": 0.13,
     "reduced_rate_alt": 0.06,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Foros prostithemenis axias",
-    "vat_abbr": "FPA"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.24,
+    "super_reduced_rate": 0.04,
+    "type": "vat"
   },
   "GT": {
-    "type": "vat",
     "currency": "GTQ",
-    "standard_rate": 0.12
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.12,
+    "type": "vat"
+  },
+  "GY": {
+    "currency": "GYD",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://gra.gov.gy/tax-services/vat-services/how-to-calculate-vat/"
+    },
+    "standard_rate": 0.14,
+    "type": "vat"
+  },
+  "HK": {
+    "currency": "HKD",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.legalhub.gov.hk/details.php?a=5&v=our-tax-system"
+    },
+    "standard_rate": 0,
+    "type": "none"
   },
   "HN": {
-    "type": "vat",
     "currency": "HNL",
-    "standard_rate": 0.15
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "HR": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.25,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.13,
     "reduced_rate_alt": 0.05,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Porez na dodanu vrijednost",
-    "vat_abbr": "PDV"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.25,
+    "type": "vat"
   },
   "HU": {
-    "type": "vat",
-    "currency": "EUR",
-    "standard_rate": 0.27,
+    "currency": "HUF",
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.18,
     "reduced_rate_alt": 0.05,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "\u00c1ltal\u00e1nos forgalmi ad\u00f3",
-    "vat_abbr": "AFA"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.27,
+    "type": "vat"
   },
   "ID": {
-    "type": "vat",
     "currency": "IDR",
-    "standard_rate": 0.11
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.11,
+    "type": "vat"
   },
   "IE": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.23,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.135,
     "reduced_rate_alt": 0.09,
-    "super_reduced_rate": 0.048,
-    "parking_rate": 0.135,
-    "vat_name": "Value added tax",
-    "vat_abbr": "VAT"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.23,
+    "type": "vat"
   },
   "IL": {
-    "type": "vat",
     "currency": "ILS",
-    "standard_rate": 0.18
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "IM": {
-    "type": "vat",
     "currency": "GBP",
-    "standard_rate": 0.2
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
   },
   "IN": {
-    "type": "gst",
     "currency": "INR",
-    "standard_rate": 0.18
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2017-07-01",
+        "url": "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter6/section24_v1.00.html"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.18,
+    "type": "gst"
   },
   "IS": {
-    "type": "vat",
     "currency": "ISK",
-    "standard_rate": 0.24
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2026-12-08",
+        "url": "https://www.skatturinn.is/english/companies/value-added-tax/"
+      },
+      "threshold": "ISK 2,000,000 of sales to Icelandic buyers in 12 months"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.24,
+    "type": "vat"
   },
   "IT": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.22,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.1,
-    "reduced_rate_alt": 0.04,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Imposta sul valore aggiunto",
-    "vat_abbr": "IVA"
+    "reduced_rate_alt": 0.05,
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.22,
+    "super_reduced_rate": 0.04,
+    "type": "vat"
   },
   "JE": {
-    "type": "vat",
     "currency": "GBP",
-    "standard_rate": 0.05
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.gov.je/TaxesMoney/GST/GSTCustomers/pages/gstquickguide.aspx"
+    },
+    "standard_rate": 0.05,
+    "type": "gst"
+  },
+  "JM": {
+    "currency": "JMD",
+    "source": {
+      "effective": "2020-04-01",
+      "url": "https://www.jamaicatax.gov.jm/documents/10194/24445204/GCT+_ADVANCED_GCT_Document_(amended)_032021.pdf/d9bd3526-b29a-a617-5528-27063fddb678"
+    },
+    "standard_rate": 0.15,
+    "type": "gst"
   },
   "JO": {
-    "type": "vat",
     "currency": "JOD",
-    "standard_rate": 0.16
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.16,
+    "type": "vat"
   },
   "JP": {
-    "type": "vat",
     "currency": "JPY",
-    "standard_rate": 0.1
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2015-10-01",
+        "url": "https://www.nta.go.jp/english/taxes/consumption_tax/0024006-219.pdf"
+      },
+      "threshold": "JPY 10 million of taxable sales (B2C electronic services into Japan) in the base period"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.1,
+    "type": "vat"
   },
   "KE": {
-    "type": "vat",
     "currency": "KES",
-    "standard_rate": 0.16
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2020-10-09",
+        "url": "https://www.kra.go.ke/helping-tax-payers/faqs/vat-on-digital-marketplace-supply"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.16,
+    "type": "vat"
+  },
+  "KG": {
+    "currency": "KGS",
+    "source": {
+      "effective": "2022-01-18",
+      "url": "https://invest.gov.kg/en/invest-compass/taxes/taxation"
+    },
+    "standard_rate": 0.12,
+    "type": "vat"
+  },
+  "KH": {
+    "currency": "KHR",
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2022-04-01",
+        "url": "https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/b0766b9e-34c4-4bee-a0e1-8d33d7bcf2d5"
+      },
+      "threshold": "KHR 250 million annual turnover, or KHR 60 million in any 3 consecutive months of the calendar year"
+    },
+    "source": {
+      "effective": "2023-05-16",
+      "url": "https://www.tax.gov.kh/en/faq"
+    },
+    "standard_rate": 0.1,
+    "type": "vat"
+  },
+  "KI": {
+    "currency": "AUD",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.investinkiribati.mtcic.gov.ki/step-by-step-guide-to-starting-a-business/boost-your-income"
+    },
+    "standard_rate": 0.125,
+    "type": "vat"
+  },
+  "KN": {
+    "currency": "XCD",
+    "source": {
+      "effective": "2025-07-01",
+      "url": "https://www.sknird.com/the-inland-revenue-department-confirms-return-of-vat-rate-to-17-effective-july-01-2025/"
+    },
+    "standard_rate": 0.17,
+    "type": "vat"
   },
   "KR": {
-    "type": "vat",
     "currency": "KRW",
-    "standard_rate": 0.1
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-07-01",
+        "url": "https://elaw.klri.re.kr/eng_mobile/viewer.do?hseq=64490&type=part&key=20"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.1,
+    "type": "vat"
   },
   "KW": {
-    "type": "vat",
     "currency": "KWD",
-    "standard_rate": 0.05
+    "source": {
+      "effective": "2026-12-09",
+      "url": "https://kdipa.gov.kw/wp-content/uploads/2025/11/Invest-in-Kuwait-Brochure-November-2025-1.pdf"
+    },
+    "standard_rate": 0,
+    "type": "none"
   },
   "KZ": {
-    "type": "vat",
     "currency": "KZT",
-    "standard_rate": 0.12
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2026-01-01",
+        "url": "https://old.adilet.zan.kz/rus/docs/K2500000214"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.16,
+    "type": "vat"
+  },
+  "LA": {
+    "currency": "LAK",
+    "source": {
+      "effective": "2024-03-19",
+      "url": "https://www.laotradeportal.gov.la/en-gb/site/display/2800"
+    },
+    "standard_rate": 0.1,
+    "type": "vat"
   },
   "LB": {
-    "type": "vat",
     "currency": "LBP",
-    "standard_rate": 0.11
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.11,
+    "type": "vat"
   },
   "LC": {
-    "type": "vat",
     "currency": "XCD",
-    "standard_rate": 0.125
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.125,
+    "type": "vat"
   },
   "LI": {
-    "type": "vat",
     "currency": "CHF",
-    "standard_rate": 0.077
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2026-12-08",
+        "url": "https://www.llv.li/en/national-administration/fiscal-authority/value-added-tax/who-is-subject-to-vat-"
+      },
+      "threshold": "CHF 100,000 worldwide turnover per year"
+    },
+    "source": {
+      "effective": "2024-01-01",
+      "url": "https://www.llv.li/en/business/tax-duties-insurance/value-added-tax/vat-rates"
+    },
+    "standard_rate": 0.081,
+    "type": "vat"
   },
   "LK": {
-    "type": "vat",
     "currency": "LKR",
-    "standard_rate": 0.12
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2026-07-01",
+        "url": "https://www.ird.gov.lk/en/Lists/Latest%20News%20%20Notices/Attachments/799/PN_VAT_2026-03_New_E.pdf"
+      },
+      "threshold": "LKR 60 million in any 12 consecutive months, or LKR 15 million in any quarter"
+    },
+    "source": {
+      "effective": "2024-01-01",
+      "url": "https://www.ird.gov.lk/en/type%20of%20taxes/sitepages/value%20added%20tax%20(vat).aspx"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
+  },
+  "LS": {
+    "currency": "LSL",
+    "reduced_rate": 0.1,
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.rsl.org.ls/tax-rates"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "LT": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.21,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.12,
     "reduced_rate_alt": 0.05,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Pridetines vertes mokestis",
-    "vat_abbr": "PVM"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.21,
+    "type": "vat"
   },
   "LU": {
-    "type": "vat",
     "currency": "EUR",
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
+    "parking_rate": 0.14,
+    "reduced_rate": 0.08,
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
     "standard_rate": 0.17,
-    "reduced_rate": 0.14,
-    "reduced_rate_alt": 0.08,
     "super_reduced_rate": 0.03,
-    "parking_rate": 0.12,
-    "vat_name": "Taxe sur la valeur ajout\u00e9e",
-    "vat_abbr": "TVA"
+    "type": "vat"
   },
   "LV": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.21,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.12,
-    "reduced_rate_alt": 0.0,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Pievienotas vertibas nodoklis",
-    "vat_abbr": "PVN"
+    "reduced_rate_alt": 0.05,
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.21,
+    "type": "vat"
   },
   "MA": {
-    "type": "vat",
     "currency": "MAD",
-    "standard_rate": 0.2
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2026-06-11",
+        "url": "https://www.tax.gov.ma/wps/wcm/connect/2e558204-7f73-4639-8b97-7b34205192cb/Communiqu%C3%A9+_TVA+num%C3%A9rique++_2026-FR.pdf?MOD=AJPERES"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
   },
   "MC": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.2
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
   },
   "MD": {
-    "type": "vat",
     "currency": "MDL",
-    "standard_rate": 0.2
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
+  },
+  "ME": {
+    "currency": "EUR",
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.21,
+    "type": "vat"
+  },
+  "MF": {
+    "currency": "EUR",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.impots-saint-martin.fr/fr/6-impots-des-professionnels.html"
+    },
+    "standard_rate": 0.04,
+    "type": "vat"
   },
   "MG": {
-    "type": "vat",
     "currency": "MGA",
-    "standard_rate": 0.2
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
   },
   "MK": {
-    "type": "vat",
     "currency": "MKD",
-    "standard_rate": 0.18
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2024-01-01",
+        "url": "https://www.ujp.gov.mk/mk/javnost/soopstenija/pogledni/979"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
+  },
+  "ML": {
+    "currency": "XOF",
+    "reduced_rate": 0.05,
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.dgi.gouv.ml/CGI/"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "MM": {
-    "type": "vat",
     "currency": "MMK",
-    "standard_rate": 0.05
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.05,
+    "type": "vat"
   },
   "MN": {
-    "type": "vat",
     "currency": "MNT",
-    "standard_rate": 0.1
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.1,
+    "type": "vat"
+  },
+  "MO": {
+    "currency": "MOP",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.consumer.gov.mo/News/Data/PDF/CH/2018/7/07201853152406_%E4%BE%86%E6%BE%B3%E6%97%85%E9%81%8A%E6%B6%88%E8%B2%BB%E9%8C%A6%E5%9B%8A-%202018%E7%89%88.pdf"
+    },
+    "standard_rate": 0,
+    "type": "none"
+  },
+  "MQ": {
+    "currency": "EUR",
+    "reduced_rate": 0.021,
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.impots.gouv.fr/professionnel/impots-professionnels-dom"
+    },
+    "standard_rate": 0.085,
+    "type": "vat"
   },
   "MT": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.18,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
+    "parking_rate": 0.12,
     "reduced_rate": 0.07,
     "reduced_rate_alt": 0.05,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Value added tax",
-    "vat_abbr": "VAT"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "MU": {
-    "type": "vat",
     "currency": "MUR",
-    "standard_rate": 0.15
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2026-10-01",
+        "url": "https://www.mra.mu/download/VATAct.pdf"
+      },
+      "threshold": "MUR 3 million annual turnover of taxable supplies"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "MV": {
-    "type": "gst",
     "currency": "MVR",
-    "standard_rate": 0.08
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.08,
+    "type": "gst"
+  },
+  "MW": {
+    "currency": "MWK",
+    "source": {
+      "effective": "2025-12-30",
+      "url": "https://www.mra.mw/admin/storage/download_files/1767182853_NEW%20TAX%20MEASURES.pdf"
+    },
+    "standard_rate": 0.175,
+    "type": "vat"
   },
   "MX": {
-    "type": "vat",
     "currency": "MXN",
-    "standard_rate": 0.16
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2020-06-01",
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5581292&fecha=09/12/2019"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.16,
+    "type": "vat"
   },
   "MY": {
-    "type": "vat",
     "currency": "MYR",
-    "standard_rate": 0.1
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2020-01-01",
+        "url": "https://mystods.customs.gov.my/storage/app/media/pdf/guide/Guide%20on%20Digital%20Service_V2.1_01022021.pdf"
+      },
+      "threshold": "MYR 500,000 of digital services to Malaysian consumers in 12 months"
+    },
+    "source": {
+      "effective": "2024-03-01",
+      "url": "https://mystods.customs.gov.my/storage/app/media/pdf/guide/guide-on-transitional-rules-for-the-change-in-st-rate-to-8-on-digital-service-provided-by-frp.pdf"
+    },
+    "standard_rate": 0.08,
+    "type": "vat"
   },
   "NA": {
-    "type": "vat",
     "currency": "NAD",
-    "standard_rate": 0.15
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
+  },
+  "NC": {
+    "currency": "XPF",
+    "source": {
+      "effective": "2018-10-01",
+      "url": "https://dsf.gouv.nc/faq-tgc"
+    },
+    "standard_rate": 0.11,
+    "type": "vat"
   },
   "NG": {
-    "type": "vat",
     "currency": "NGN",
-    "standard_rate": 0.075
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.075,
+    "type": "vat"
   },
   "NI": {
-    "type": "vat",
     "currency": "NIO",
-    "standard_rate": 0.15
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "NL": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.21,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.09,
-    "reduced_rate_alt": 0.0,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Omzetbelasting",
-    "vat_abbr": "OB"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.21,
+    "type": "vat"
   },
   "NO": {
-    "type": "vat",
     "currency": "NOK",
-    "standard_rate": 0.25
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2026-12-08",
+        "url": "https://www.skatteetaten.no/globalassets/bedrift-og-organisasjon/voec/voec-guidelines-mars-2024.pdf"
+      },
+      "threshold": "NOK 50,000 of sales to Norwegian consumers in 12 months"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.25,
+    "type": "vat"
+  },
+  "NP": {
+    "currency": "NPR",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://ird.gov.np/faq/?gid=97"
+    },
+    "standard_rate": 0.13,
+    "type": "vat"
+  },
+  "NU": {
+    "currency": "NZD",
+    "source": {
+      "effective": "2009-04-01",
+      "url": "https://mof.gov.nu/wp-content/uploads/2024/04/Niue-Consumption-Tax-Act-2009.pdf"
+    },
+    "standard_rate": 0.125,
+    "type": "vat"
   },
   "NZ": {
-    "type": "gst",
     "currency": "NZD",
-    "standard_rate": 0.15
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2016-10-01",
+        "url": "https://www.ird.govt.nz/gst/gst-for-overseas-businesses/supplying-remote-services-into-new-zealand"
+      },
+      "threshold": "NZD 60,000 of supplies to New Zealand customers in the last or next 12 months"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.15,
+    "type": "gst"
   },
   "OM": {
-    "type": "vat",
     "currency": "OMR",
-    "standard_rate": 0.05
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2021-04-16",
+        "url": "https://tms.taxoman.gov.om/portal/documents/20126/1414820/VAT+Taxpayer+Guide+(Electronic+Commerce).pdf/70d52b04-4177-2fe8-2d1c-836d6d831466?t=1733169614944"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.05,
+    "type": "vat"
   },
   "PA": {
-    "type": "vat",
     "currency": "USD",
-    "standard_rate": 0.07
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.07,
+    "type": "vat"
   },
   "PE": {
-    "type": "vat",
     "currency": "PEN",
-    "standard_rate": 0.18
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2024-12-01",
+        "url": "https://orientacion.sunat.gob.pe/igv-servicios-digitales"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
+  },
+  "PF": {
+    "currency": "XPF",
+    "reduced_rate": 0.05,
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.service-public.pf/dicp/professionnels/vos-impots/taxe-sur-la-valeur-ajoutee/"
+    },
+    "standard_rate": 0.16,
+    "type": "vat"
   },
   "PG": {
-    "type": "vat",
     "currency": "PGK",
-    "standard_rate": 0.1
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://static.irc.gov.pg/2021/December/5ExWcL-media-GST-Section-65A-Fact-Sheet.pdf"
+    },
+    "standard_rate": 0.1,
+    "type": "gst"
   },
   "PH": {
-    "type": "vat",
     "currency": "PHP",
-    "standard_rate": 0.12
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.12,
+    "type": "vat"
   },
   "PK": {
-    "type": "vat",
     "currency": "PKR",
-    "standard_rate": 0.17
+    "source": {
+      "effective": "2023-02-14",
+      "url": "https://download1.fbr.gov.pk/Docs/202586148252375SalesTaxActupdatedupto2025-26.pdf"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "PL": {
-    "type": "vat",
-    "currency": "EUR",
-    "standard_rate": 0.23,
+    "currency": "PLN",
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.08,
     "reduced_rate_alt": 0.05,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Podatek od towar\u00f2w i uslug",
-    "vat_abbr": "VAT"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.23,
+    "type": "vat"
   },
   "PR": {
-    "type": "vat",
     "currency": "USD",
-    "standard_rate": 0.115
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.115,
+    "type": "vat"
+  },
+  "PS": {
+    "currency": "ILS",
+    "source": {
+      "effective": "2024-12-31",
+      "url": "https://www.pmof.ps/documents/vat/vatLaw.23072025.pdf"
+    },
+    "standard_rate": 0.16,
+    "type": "vat"
   },
   "PT": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.23,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
+    "parking_rate": 0.13,
     "reduced_rate": 0.13,
     "reduced_rate_alt": 0.06,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.13,
-    "vat_name": "Imposto sobre o valor acrescentado",
-    "vat_abbr": "IVA"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.23,
+    "type": "vat"
   },
   "PY": {
-    "type": "vat",
     "currency": "PYG",
-    "standard_rate": 0.1
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.1,
+    "type": "vat"
   },
   "QA": {
-    "type": "vat",
     "currency": "QAR",
-    "standard_rate": 0.05
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://gta.gov.qa/en/taxes-info"
+    },
+    "standard_rate": 0,
+    "type": "none"
+  },
+  "RE": {
+    "currency": "EUR",
+    "reduced_rate": 0.021,
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://bofip.impots.gouv.fr/bofip/343-PGP.html"
+    },
+    "standard_rate": 0.085,
+    "type": "vat"
   },
   "RO": {
-    "type": "vat",
-    "currency": "EUR",
-    "standard_rate": 0.21,
+    "currency": "RON",
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.11,
-    "reduced_rate_alt": 0.0,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Taxa pe valoarea ad\u00e3ugata",
-    "vat_abbr": "TVA"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.21,
+    "type": "vat"
   },
   "RS": {
-    "type": "vat",
     "currency": "RSD",
-    "standard_rate": 0.2
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
   },
   "RU": {
-    "type": "vat",
     "currency": "RUB",
-    "standard_rate": 0.2
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2022-10-01",
+        "url": "https://www.nalog.gov.ru/rn77/taxation/taxes/nds/12398552/"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.22,
+    "type": "vat"
   },
   "RW": {
-    "type": "vat",
     "currency": "RWF",
-    "standard_rate": 0.18
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "SA": {
-    "type": "vat",
     "currency": "SAR",
-    "standard_rate": 0.15
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2018-01-01",
+        "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Electronic-Commerce-under-VAT-Provisions.pdf"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "SC": {
-    "type": "vat",
     "currency": "SCR",
-    "standard_rate": 0.15
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
+  },
+  "SD": {
+    "currency": "SDG",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://tax.gov.sd/en/newsen/"
+    },
+    "standard_rate": 0.17,
+    "type": "vat"
   },
   "SE": {
-    "type": "vat",
-    "currency": "EUR",
-    "standard_rate": 0.25,
+    "currency": "SEK",
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.12,
     "reduced_rate_alt": 0.06,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Merv\u00e4rdeskatt",
-    "vat_abbr": "ML"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.25,
+    "type": "vat"
   },
   "SG": {
-    "type": "gst",
     "currency": "SGD",
-    "standard_rate": 0.09
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2020-01-01",
+        "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses"
+      },
+      "threshold": "SGD 1 million global turnover AND SGD 100,000 of B2C remote services/low-value goods to Singapore (calendar year, or expected in next 12 months)"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.09,
+    "type": "gst"
   },
   "SI": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.22,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.095,
     "reduced_rate_alt": 0.05,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Davek na dodano vred nost",
-    "vat_abbr": "DDV"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.22,
+    "type": "vat"
+  },
+  "SJ": {
+    "currency": "NOK",
+    "source": {
+      "effective": "2009-06-19",
+      "url": "https://lovdata.no/dokument/NL/lov/2009-06-19-58/KAPITTEL_1"
+    },
+    "standard_rate": 0,
+    "type": "none"
   },
   "SK": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.23,
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-01-01",
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en"
+      }
+    },
     "reduced_rate": 0.19,
     "reduced_rate_alt": 0.05,
-    "super_reduced_rate": 0.0,
-    "parking_rate": 0.0,
-    "vat_name": "Dan z pridanej hodnoty",
-    "vat_abbr": "DPH"
+    "source": {
+      "url": "https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl"
+    },
+    "standard_rate": 0.23,
+    "type": "vat"
+  },
+  "SL": {
+    "currency": "SLE",
+    "source": {
+      "effective": "2009-09-01",
+      "url": "https://nra.gov.sl/dtd/1"
+    },
+    "standard_rate": 0.15,
+    "type": "gst"
+  },
+  "SN": {
+    "currency": "XOF",
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2024-07-01",
+        "url": "https://www.dgid.sn/articles/application-of-digital-vat-starting-from-july-1-2024"
+      }
+    },
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.dgid.sn/loi-reglement"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "SR": {
-    "type": "vat",
     "currency": "SRD",
-    "standard_rate": 0.15
+    "source": {
+      "effective": "2023-01-01",
+      "url": "https://belastingdienst.sr/wp-content/uploads/2025/06/Brochure-met-een-beschrijving-van-de-BTW-wetgeving-op-hoofdlijnen-2025.pdf"
+    },
+    "standard_rate": 0.1,
+    "type": "vat"
   },
   "SV": {
-    "type": "vat",
     "currency": "USD",
-    "standard_rate": 0.13
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.13,
+    "type": "vat"
+  },
+  "SX": {
+    "currency": "XCG",
+    "source": {
+      "effective": "2011-02-11",
+      "url": "https://www.sintmaartengov.org/Documents/Forms%20for%20Businesses/List%20TURNOVERTAX%20ORDINANCE%20Codes%20for%20Non-taxable%20turnover%20November%202021.pdf"
+    },
+    "standard_rate": 0.05,
+    "type": "vat"
+  },
+  "SZ": {
+    "currency": "SZL",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://www.ers.org.sz/VAT/Eswatini"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
+  },
+  "TC": {
+    "currency": "USD",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://investturksandcaicos.tc/wp-content/uploads/2024/05/Turks-and-Caicos-Islands-National-Investment-Policy-2023.pdf"
+    },
+    "standard_rate": 0,
+    "type": "none"
   },
   "TH": {
-    "type": "vat",
     "currency": "THB",
-    "standard_rate": 0.1
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2021-09-01",
+        "url": "https://www.boi.go.th/upload/content/guidebook_617a70536ae5d.pdf"
+      },
+      "threshold": "THB 1.8 million of e-service income from Thai non-VAT registrants per calendar year (cash basis)"
+    },
+    "source": {
+      "effective": "2026-10-01",
+      "url": "https://www.rd.go.th/fileadmin/user_upload/news/2569thai/news18_2569.pdf"
+    },
+    "standard_rate": 0.07,
+    "type": "vat"
   },
   "TN": {
-    "type": "vat",
     "currency": "TND",
-    "standard_rate": 0.19
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.19,
+    "type": "vat"
+  },
+  "TO": {
+    "currency": "TOP",
+    "source": {
+      "effective": "2005-04-01",
+      "url": "https://www.revenue.gov.to/consumption-tax-overview"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "TR": {
-    "type": "vat",
     "currency": "TRY",
-    "standard_rate": 0.2
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2018-01-01",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.3065.pdf"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
   },
   "TT": {
-    "type": "vat",
     "currency": "TTD",
-    "standard_rate": 0.125
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.125,
+    "type": "vat"
   },
   "TW": {
-    "type": "vat",
     "currency": "TWD",
-    "standard_rate": 0.05
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2025-04-07",
+        "url": "https://www.etax.nat.gov.tw/etwmain/en/cbec-tax-area/business-tax/taxation-system-intro/q-and-a/OgevYEJ"
+      },
+      "threshold": "TWD 600,000 of annual e-service sales to Taiwanese individuals (previous or current year)"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.05,
+    "type": "vat"
   },
   "TZ": {
-    "type": "vat",
     "currency": "TZS",
-    "standard_rate": 0.18
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2022-07-01",
+        "url": "https://www.tra.go.tz/images/uploads/regulations/GN_NO_478Q_THE_VALUE_ADDED_TAX_REGISTRATION_OF_NON-RESIDENT_ELECTRONIC_SERVICE_SUPPLIERS_REGULATIONS_2022-1_2.pdf"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "UA": {
-    "type": "vat",
     "currency": "UAH",
-    "standard_rate": 0.2
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.2,
+    "type": "vat"
   },
   "UG": {
-    "type": "vat",
     "currency": "UGX",
-    "standard_rate": 0.18
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2021-07-01",
+        "url": "https://ura.go.ug/en/ura-taps-into-the-digital-economy-to-increase-revenue-collection/"
+      },
+      "threshold": "UGX 37.5 million of electronic services to non-registered persons in any 3 consecutive months (UGX 150 million a year)"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
   },
   "US": {
-    "type": "none",
     "currency": "USD",
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
     "standard_rate": 0,
     "states": {
       "US-AL": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.04,
         "type": "vat"
       },
       "US-AR": {
-        "standard_rate": 0.06,
+        "source": {
+          "effective": "2013-07-01",
+          "url": "https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/"
+        },
+        "standard_rate": 0.065,
         "type": "vat"
       },
       "US-AZ": {
-        "standard_rate": 0.066,
+        "source": {
+          "effective": "2013-06-01",
+          "url": "https://www.azjlbc.gov/revenues/25taxbk.pdf"
+        },
+        "standard_rate": 0.056,
         "type": "vat"
       },
       "US-CA": {
-        "standard_rate": 0.0825,
+        "source": {
+          "effective": "2026-12-08",
+          "url": "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm"
+        },
+        "standard_rate": 0.0725,
         "type": "vat"
       },
       "US-CO": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.029,
         "type": "vat"
       },
       "US-CT": {
-        "standard_rate": 0.06,
+        "source": {
+          "effective": "2026-12-08",
+          "url": "https://portal.ct.gov/drs/sales-tax/tax-information"
+        },
+        "standard_rate": 0.0635,
         "type": "vat"
       },
       "US-DC": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06,
         "type": "vat"
       },
       "US-FL": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06,
         "type": "vat"
       },
       "US-GA": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.04,
         "type": "vat"
       },
       "US-HI": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.04,
         "type": "vat"
       },
       "US-IA": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06,
         "type": "vat"
       },
       "US-ID": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06,
         "type": "vat"
       },
       "US-IL": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.0625,
         "type": "vat"
       },
       "US-IN": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.07,
         "type": "vat"
       },
       "US-KS": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.065,
         "type": "vat"
       },
       "US-KY": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06,
         "type": "vat"
       },
       "US-LA": {
-        "standard_rate": 0.04,
+        "source": {
+          "effective": "2025-01-01",
+          "url": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/what-is-the-sales-tax-rate-in-louisiana/"
+        },
+        "standard_rate": 0.05,
         "type": "vat"
       },
       "US-MA": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.0625,
         "type": "vat"
       },
       "US-MD": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06,
         "type": "vat"
       },
       "US-ME": {
-        "standard_rate": 0.05,
+        "source": {
+          "effective": "2013-10-01",
+          "url": "https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates"
+        },
+        "standard_rate": 0.055,
         "type": "vat"
       },
       "US-MI": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06,
         "type": "vat"
       },
       "US-MN": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06875,
         "type": "vat"
       },
       "US-MO": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.04225,
         "type": "vat"
       },
       "US-MS": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.07,
         "type": "vat"
       },
       "US-NC": {
-        "standard_rate": 0.0575,
+        "source": {
+          "effective": "2011-07-01",
+          "url": "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/historical-total-general-state-local-and-transit-sales-and-use-tax-rates"
+        },
+        "standard_rate": 0.0475,
         "type": "vat"
       },
       "US-ND": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.05,
         "type": "vat"
       },
       "US-NE": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.055,
         "type": "vat"
       },
       "US-NJ": {
-        "standard_rate": 0.07,
+        "source": {
+          "effective": "2018-01-01",
+          "url": "https://www.nj.gov/treasury/taxation/streamlined.shtml"
+        },
+        "standard_rate": 0.06625,
         "type": "vat"
       },
       "US-NM": {
-        "standard_rate": 0.05,
+        "source": {
+          "effective": "2023-07-01",
+          "url": "https://www.tax.newmexico.gov/wp-content/uploads/2023/08/July-2023_GRT-Filers-Kit.pdf"
+        },
+        "standard_rate": 0.04875,
         "type": "vat"
       },
       "US-NV": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.0685,
         "type": "vat"
       },
       "US-NY": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.04,
         "type": "vat"
       },
       "US-OH": {
-        "standard_rate": 0.055,
+        "source": {
+          "effective": "2013-09-01",
+          "url": "https://dam.assets.ohio.gov/image/upload/v1768508046/tax.ohio.gov/communications/publications/annual_reports/2025annualreport.pdf"
+        },
+        "standard_rate": 0.0575,
         "type": "vat"
       },
       "US-OK": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.045,
         "type": "vat"
       },
       "US-PA": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06,
         "type": "vat"
       },
       "US-RI": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.07,
         "type": "vat"
       },
       "US-SC": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06,
         "type": "vat"
       },
       "US-SD": {
-        "standard_rate": 0.04,
+        "source": {
+          "effective": "2023-07-01",
+          "url": "https://dor.sd.gov/businesses/taxes/sales-use-tax/"
+        },
+        "standard_rate": 0.042,
         "type": "vat"
       },
       "US-TN": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.07,
         "type": "vat"
       },
       "US-TX": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.0625,
         "type": "vat"
       },
       "US-UT": {
-        "standard_rate": 0.0595,
+        "source": {
+          "effective": "2019-04-01",
+          "url": "https://le.utah.gov/interim/2024/pdf/00002306.pdf"
+        },
+        "standard_rate": 0.061,
         "type": "vat"
       },
       "US-VA": {
-        "standard_rate": 0.05,
+        "source": {
+          "effective": "2013-07-01",
+          "url": "https://www.tax.virginia.gov/retail-sales-and-use-tax"
+        },
+        "standard_rate": 0.053,
         "type": "vat"
       },
       "US-VT": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06,
         "type": "vat"
       },
       "US-WA": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.065,
         "type": "vat"
       },
       "US-WI": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.05,
         "type": "vat"
       },
       "US-WV": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.06,
         "type": "vat"
       },
       "US-WY": {
+        "source": {
+          "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+        },
         "standard_rate": 0.04,
         "type": "vat"
       }
-    }
+    },
+    "type": "none"
   },
   "UY": {
-    "type": "vat",
     "currency": "UYU",
-    "standard_rate": 0.22
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.22,
+    "type": "vat"
   },
   "UZ": {
-    "type": "vat",
     "currency": "UZS",
-    "standard_rate": 0.12
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2020-01-01",
+        "url": "https://lex.uz/ru/docs/4674893"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.12,
+    "type": "vat"
+  },
+  "VC": {
+    "currency": "XCD",
+    "reduced_rate": 0.11,
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://ird.gov.vc/index.php/taxes"
+    },
+    "standard_rate": 0.16,
+    "type": "vat"
   },
   "VE": {
-    "type": "vat",
     "currency": "VES",
-    "standard_rate": 0.16
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.16,
+    "type": "vat"
+  },
+  "VG": {
+    "currency": "USD",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://bvi.gov.vg/departments/inland-revenue-department-0"
+    },
+    "standard_rate": 0,
+    "type": "none"
   },
   "VN": {
-    "type": "vat",
     "currency": "VND",
-    "standard_rate": 0.1
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.1,
+    "type": "vat"
+  },
+  "WF": {
+    "currency": "XPF",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://wallis-et-futuna.wf/investir"
+    },
+    "standard_rate": 0,
+    "type": "none"
   },
   "XK": {
-    "type": "vat",
     "currency": "EUR",
-    "standard_rate": 0.18
+    "foreign_seller_digital": {
+      "rule": "always",
+      "source": {
+        "effective": "2015-09-01",
+        "url": "https://www.atk-ks.org/en/furnizimet-elektronike/sherbimet-digjitale-nga-kompanite-e-huaja/"
+      }
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.18,
+    "type": "vat"
+  },
+  "YT": {
+    "currency": "EUR",
+    "source": {
+      "effective": "2026-12-08",
+      "url": "https://bofip.impots.gouv.fr/bofip/341-PGP.html/identifiant=BOI-TVA-GEO-20-20210813"
+    },
+    "standard_rate": 0,
+    "type": "none"
   },
   "ZA": {
-    "type": "vat",
     "currency": "ZAR",
-    "standard_rate": 0.15
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2026-04-01",
+        "url": "https://www.sars.gov.za/types-of-tax/value-added-tax/register-for-vat/"
+      },
+      "threshold": "ZAR 2.3 million of electronic services supplied in South Africa in any 12 months"
+    },
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.15,
+    "type": "vat"
   },
   "ZM": {
-    "type": "vat",
     "currency": "ZMW",
-    "standard_rate": 0.16
+    "source": {
+      "url": "https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json"
+    },
+    "standard_rate": 0.16,
+    "type": "vat"
   },
   "ZW": {
-    "type": "vat",
     "currency": "USD",
-    "standard_rate": 0.15
+    "foreign_seller_digital": {
+      "rule": "threshold_based",
+      "source": {
+        "effective": "2026-01-01",
+        "url": "https://www.zimra.co.zw/public-notices?download=4438%3Apublic-notice-05-of-2026-digital-services-tax-vat"
+      },
+      "threshold": "USD 25,000 of taxable supplies in any 12 months"
+    },
+    "source": {
+      "effective": "2026-01-01",
+      "url": "https://www.zimra.co.zw/public-notices?download=4441%3Apublic-notice-07-of-2026-change-of-vat-rate-on-submission-of-return-category-a"
+    },
+    "standard_rate": 0.155,
+    "type": "vat"
   }
 }

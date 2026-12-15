@@ -4,13 +4,13 @@
 //! determination of applicable tax rates, calculation types, and final tax amounts
 //! based on various scenarios and trade agreements.
 use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
-use rust_decimal::Decimal;
+use rust_decimal::{Decimal, RoundingStrategy};
 
-use crate::types::TaxSystemType;
+use crate::types::{ForeignSellerDigitalRule, TaxSystemType};
 
 use super::{
-    DatabaseError, ProcessingError, Region, TaxCalculationType, TaxDatabase, TaxRate, TaxScenario,
-    TaxType, TradeAgreement, TradeAgreementOverride, TransactionType, VatRate,
+    DatabaseError, ProcessingError, Region, SellerStatus, TaxCalculationType, TaxDatabase, TaxRate,
+    TaxScenario, TaxType, TradeAgreement, TradeAgreementOverride, TransactionType, VatRate,
 };
 
 impl TaxScenario {
@@ -45,8 +45,8 @@ impl TaxScenario {
             trade_agreement_override: None,
             is_digital_product_or_service: false,
             has_resale_certificate: false,
-            ignore_threshold: false,
             vat_rate: None,
+            seller_status: None,
         }
     }
 
@@ -60,6 +60,16 @@ impl TaxScenario {
         self
     }
 
+    /// Sets the seller's threshold status in the destination.
+    ///
+    /// # Arguments
+    ///
+    /// * `status` - Whether the seller is above or below the destination's threshold
+    pub fn with_seller_status(mut self, status: SellerStatus) -> Self {
+        self.seller_status = Some(status);
+        self
+    }
+
     /// Checks if the source and destination are in the same country.
     pub fn is_same_country(&self) -> bool {
         self.source_region.country == self.destination_region.country
@@ -68,114 +78,6 @@ impl TaxScenario {
     /// Checks if the source and destination are in the same state/region.
     pub fn is_same_state(&self) -> bool {
         self.source_region.region == self.destination_region.region
-    }
-
-    /// Determines the calculation type based on the trade agreement and transaction details.
-    ///
-    /// # Arguments
-    ///
-    /// * `agreement` - The trade agreement to evaluate
-    /// * `amount` - The transaction amount
-    ///
-    /// # Returns
-    ///
-    /// Returns the appropriate tax calculation type based on the agreement rules.
-    fn get_calculation_type_from_agreement(
-        &self,
-        agreement: &TradeAgreement,
-        amount: f64,
-    ) -> Result<TaxCalculationType, ProcessingError> {
-        if agreement.is_international() {
-            // Custom union like EU
-            match self.transaction_type {
-                TransactionType::B2B => {
-                    let rule = &agreement.tax_rules.internal_b2b;
-                    if rule.is_some() {
-                        // In the EU, likely to be reverse charge
-                        Ok(rule
-                            .clone()
-                            .unwrap()
-                            .by_threshold(amount as u32, self.ignore_threshold)
-                            .clone())
-                    } else {
-                        // Fallback to a safe option
-                        Ok(TaxCalculationType::Destination)
-                    }
-                }
-                TransactionType::B2C => {
-                    let rule = &agreement.tax_rules.internal_b2c;
-                    if rule.is_some() {
-                        // In the EU, by threshold, likely to be origin or destination based
-                        Ok(rule
-                            .clone()
-                            .unwrap()
-                            .by_threshold_or_digital_product_threshold(
-                                amount as u32,
-                                self.is_digital_product_or_service,
-                                self.ignore_threshold,
-                            )
-                            .clone())
-                    } else {
-                        // Fallback to a safe option
-                        Ok(TaxCalculationType::Destination)
-                    }
-                }
-            }
-        } else if agreement.is_federal() {
-            // States like in the US, CA
-            if self.destination_region.country == "CA" {
-                if let Some(region) = &self.destination_region.region {
-                    // HST provinces should always charge HST
-                    if ["CA-NS", "CA-NB", "CA-NL", "CA-ON", "CA-PE"].contains(&region.as_str()) {
-                        return Ok(TaxCalculationType::Destination);
-                    }
-                    // QC should always charge GST+QST
-                    if region == "CA-QC" {
-                        return Ok(TaxCalculationType::Destination);
-                    }
-                }
-            }
-
-            // States like in the US and other Canadian provinces
-            match self.transaction_type {
-                TransactionType::B2B => {
-                    let rule = &agreement.tax_rules.internal_b2b;
-                    if rule.is_some() {
-                        let u_rule = rule.clone().unwrap();
-                        if u_rule.is_reseller(self.has_resale_certificate) {
-                            return Ok(TaxCalculationType::ZeroRated);
-                        }
-                        Ok(rule
-                            .clone()
-                            .unwrap()
-                            .by_threshold(amount as u32, self.ignore_threshold)
-                            .clone())
-                    } else {
-                        Ok(TaxCalculationType::Destination)
-                    }
-                }
-                TransactionType::B2C => {
-                    let rule = &agreement.tax_rules.internal_b2c;
-                    if rule.is_some() {
-                        // Check threshold except for HST/QST provinces
-                        if !self.ignore_threshold
-                            && amount < rule.clone().unwrap().threshold.unwrap_or(u32::MAX) as f64
-                        {
-                            return Ok(TaxCalculationType::ZeroRated);
-                        }
-                        Ok(rule
-                            .clone()
-                            .unwrap()
-                            .by_threshold(amount as u32, self.ignore_threshold)
-                            .clone())
-                    } else {
-                        Ok(TaxCalculationType::Destination)
-                    }
-                }
-            }
-        } else {
-            Ok(TaxCalculationType::Destination)
-        }
     }
 
     /// Determines which trade agreement rules apply to the scenario.
@@ -214,19 +116,31 @@ impl TaxScenario {
 
     /// Determines the appropriate tax calculation type for the scenario.
     ///
+    /// In order:
+    /// 1. A B2B sale into a country whose federal rule honours resale certificates, with a
+    ///    certificate, is zero-rated.
+    /// 2. A sale within the same country and region uses the origin rate.
+    /// 3. With a trade agreement, the agreement's B2B or B2C rule applies, resolved by the
+    ///    seller status when it is threshold-based.
+    /// 4. Without one, a sale within the same country uses the origin rate.
+    /// 5. Without one, a B2C digital sale into a country that taxes foreign digital sellers
+    ///    uses the destination rate (always, or once the seller is above the threshold).
+    ///    Anything else is zero-rated.
+    ///
     /// # Arguments
     ///
     /// * `db` - The tax database
-    /// * `amount` - The transaction amount
     ///
-    /// # Returns
+    /// # Errors
     ///
-    /// Returns the tax calculation type that should be applied.
+    /// Returns `ProcessingError::SellerStatusRequired` when a threshold rule applies and
+    /// `seller_status` is unset, and a `ProcessingError::DatabaseError` when an agreement
+    /// or country is missing from the database.
     ///
     /// # Examples
     ///
     /// ```
-    /// # use world_tax::types::{Region, TransactionType, TaxScenario};
+    /// # use world_tax::types::{Region, TaxCalculationType, TransactionType, TaxScenario};
     /// # use world_tax::provider::TaxDatabase;
     /// # let db = TaxDatabase::new().unwrap();
     /// # let scenario = TaxScenario::new(
@@ -234,42 +148,76 @@ impl TaxScenario {
     /// #     Region::new("DE".to_string(), None).unwrap(),
     /// #     TransactionType::B2B
     /// # );
-    /// let calc_type = scenario.determine_calculation_type(&db, 1000.0).unwrap();
+    /// let calc_type = scenario.determine_calculation_type(&db).unwrap();
+    /// assert_eq!(calc_type, TaxCalculationType::ReverseCharge);
     /// ```
     pub fn determine_calculation_type(
         &self,
         db: &TaxDatabase,
-        amount: f64,
     ) -> Result<TaxCalculationType, ProcessingError> {
-        // Check if there's a trade rule
-        let agreement = self.determine_rule(db)?;
-
-        if agreement.is_none() {
-            // No agreement found, use default rules
-            if self.is_same_country() {
-                match self.transaction_type {
-                    TransactionType::B2B => return Ok(TaxCalculationType::Origin),
-                    TransactionType::B2C => return Ok(TaxCalculationType::Origin),
-                }
-            } else {
-                return Ok(TaxCalculationType::ZeroRated);
-            }
+        if self.transaction_type == TransactionType::B2B
+            && db
+                .get_federal_rule(&self.destination_region.country)
+                .and_then(|a| a.tax_rules.internal_b2b)
+                .is_some_and(|rule| rule.is_reseller(self.has_resale_certificate))
+        {
+            return Ok(TaxCalculationType::ZeroRated);
         }
 
-        let calc_type = self.get_calculation_type_from_agreement(&agreement.unwrap(), amount)?;
-        Ok(calc_type)
+        if self.is_same_country() && self.is_same_state() {
+            return Ok(TaxCalculationType::Origin);
+        }
+
+        match self.determine_rule(db)? {
+            Some(agreement) => {
+                let rule = match self.transaction_type {
+                    TransactionType::B2B => agreement.tax_rules.internal_b2b,
+                    TransactionType::B2C => agreement.tax_rules.internal_b2c,
+                };
+                match rule {
+                    Some(rule) => rule.resolve(self.seller_status),
+                    None => Ok(TaxCalculationType::Destination),
+                }
+            }
+            None if self.is_same_country() => Ok(TaxCalculationType::Origin),
+            None => self.foreign_seller_calculation_type(db),
+        }
+    }
+
+    /// Calculation type for a cross-border sale outside any trade agreement.
+    fn foreign_seller_calculation_type(
+        &self,
+        db: &TaxDatabase,
+    ) -> Result<TaxCalculationType, ProcessingError> {
+        if self.transaction_type != TransactionType::B2C || !self.is_digital_product_or_service {
+            return Ok(TaxCalculationType::ZeroRated);
+        }
+        let country = db.get_country(&self.destination_region.country)?;
+        match country.foreign_seller_digital.as_ref().map(|f| &f.rule) {
+            Some(ForeignSellerDigitalRule::Always) => Ok(TaxCalculationType::Destination),
+            Some(ForeignSellerDigitalRule::ThresholdBased) => match self.seller_status {
+                Some(SellerStatus::AboveThreshold) => Ok(TaxCalculationType::Destination),
+                Some(SellerStatus::BelowThreshold) => Ok(TaxCalculationType::ZeroRated),
+                None => Err(ProcessingError::SellerStatusRequired),
+            },
+            None => Ok(TaxCalculationType::ZeroRated),
+        }
     }
 
     /// Gets the applicable tax rates for the scenario.
     ///
+    /// `Origin` uses the seller's region, `Destination` the buyer's. `ZeroRated` gives a
+    /// zero VAT line for a VAT destination and no lines otherwise.
+    ///
     /// # Arguments
     ///
-    /// * `amount` - The transaction amount
     /// * `db` - The tax database
     ///
-    /// # Returns
+    /// # Errors
     ///
-    /// Returns a vector of applicable tax rates.
+    /// Returns the errors of [`Self::determine_calculation_type`], and
+    /// `DatabaseError::RegionNotFound` (as `ProcessingError::DatabaseError`) when a US rate
+    /// is looked up without a region code.
     ///
     /// # Examples
     ///
@@ -282,100 +230,37 @@ impl TaxScenario {
     /// #     Region::new("DE".to_string(), None).unwrap(),
     /// #     TransactionType::B2B
     /// # );
-    /// let rates = scenario.get_rates(1000.0, &db).unwrap();
+    /// let rates = scenario.get_rates(&db).unwrap();
+    /// assert_eq!(rates[0].rate, 0.0);
     /// ```
-    pub fn get_rates(
-        &self,
-        amount: f64,
-        db: &TaxDatabase,
-    ) -> Result<Vec<TaxRate>, ProcessingError> {
-        let calculation_type = self.determine_calculation_type(db, amount)?;
+    pub fn get_rates(&self, db: &TaxDatabase) -> Result<Vec<TaxRate>, ProcessingError> {
+        let calculation_type = self.determine_calculation_type(db)?;
+        let is_vat =
+            db.get_country(&self.destination_region.country)?.tax_type == TaxSystemType::Vat;
+        let vat_line = |rate| {
+            vec![TaxRate {
+                tax_type: TaxType::VAT(rate),
+                compound: false,
+                rate: 0.0,
+            }]
+        };
 
-        // Special handling for US B2B with resale certificate
-        if self.source_region.country == "US"
-            && self.transaction_type == TransactionType::B2B
-            && self.has_resale_certificate
-        {
-            return Ok(vec![]);
-        }
-
-        // Get the country's tax system type
-        let country = db.get_country(&self.destination_region.country)?;
-
-        match calculation_type {
-            TaxCalculationType::ReverseCharge => {
-                match country.tax_type {
-                    TaxSystemType::Vat => Ok(vec![TaxRate {
-                        tax_type: TaxType::VAT(VatRate::ReverseCharge),
-                        compound: false,
-                        rate: 0.0,
-                    }]),
-                    _ => {
-                        // For non-VAT systems, proceed with normal rate lookup
-                        self.get_regional_rates(calculation_type, db)
-                    }
-                }
-            }
-            TaxCalculationType::ZeroRated => {
-                match country.tax_type {
-                    TaxSystemType::Vat => Ok(vec![TaxRate {
-                        tax_type: TaxType::VAT(VatRate::Zero),
-                        compound: false,
-                        rate: 0.0,
-                    }]),
-                    _ => Ok(vec![]), // For non-VAT systems, no tax
-                }
-            }
-            TaxCalculationType::Exempt => {
-                // Only apply Exempt for VAT systems
-                match country.tax_type {
-                    TaxSystemType::Vat => Ok(vec![TaxRate {
-                        tax_type: TaxType::VAT(VatRate::Exempt),
-                        compound: false,
-                        rate: 0.0,
-                    }]),
-                    _ => self.get_regional_rates(calculation_type, db), // For non-VAT systems, proceed with normal lookup
-                }
-            }
-            _ => self.get_regional_rates(calculation_type, db),
-        }
-    }
-
-    // Helper method to get regional rates
-    fn get_regional_rates(
-        &self,
-        calculation_type: TaxCalculationType,
-        db: &TaxDatabase,
-    ) -> Result<Vec<TaxRate>, ProcessingError> {
         let region = match calculation_type {
-            TaxCalculationType::Origin => &self.source_region,
+            TaxCalculationType::ZeroRated if is_vat => return Ok(vat_line(VatRate::Zero)),
             TaxCalculationType::ZeroRated => return Ok(vec![]),
+            TaxCalculationType::ReverseCharge if is_vat => {
+                return Ok(vat_line(VatRate::ReverseCharge));
+            }
+            TaxCalculationType::Exempt if is_vat => return Ok(vat_line(VatRate::Exempt)),
+            TaxCalculationType::Origin => &self.source_region,
             _ => &self.destination_region,
         };
 
-        // For US interstate commerce and Canadian provinces, handle thresholds
-        if (region.country == "US" || region.country == "CA") && !self.is_same_state() {
-            match calculation_type {
-                TaxCalculationType::Origin => Ok(vec![]),
-                TaxCalculationType::ZeroRated => Ok(vec![]),
-                TaxCalculationType::Destination => db
-                    .get_rate(
-                        &region.country,
-                        region.region.as_deref(),
-                        self.vat_rate.as_ref(),
-                    )
-                    .map_err(ProcessingError::from),
-                _ => Ok(vec![]),
-            }
-        } else {
-            // Normal rate lookup for other cases
-            db.get_rate(
-                &region.country,
-                region.region.as_deref(),
-                self.vat_rate.as_ref(),
-            )
-            .map_err(ProcessingError::from)
-        }
+        Ok(db.get_rate(
+            &region.country,
+            region.region.as_deref(),
+            self.vat_rate.as_ref(),
+        )?)
     }
 
     /// Calculates the total tax amount for the scenario.
@@ -387,7 +272,9 @@ impl TaxScenario {
     ///
     /// # Returns
     ///
-    /// Returns the calculated tax amount, rounded to 2 decimal places.
+    /// Returns the calculated tax amount, rounded to 2 decimal places half away from zero.
+    /// Negative amounts give negative tax. Returns `ProcessingError::InvalidAmount` for NaN,
+    /// infinite, or out-of-range amounts.
     ///
     /// # Examples
     ///
@@ -401,44 +288,38 @@ impl TaxScenario {
     /// #     TransactionType::B2B
     /// # );
     /// let tax_amount = scenario.calculate_tax(1000.0, &db).unwrap();
+    /// assert_eq!(tax_amount, 0.0);
     /// ```
     pub fn calculate_tax(&self, amount: f64, db: &TaxDatabase) -> Result<f64, ProcessingError> {
-        let rates = self.get_rates(amount, db)?;
-
-        let mut total_tax = 0.0;
-        let base_amount = amount;
-
-        for rate in rates {
-            let tax_amount = if rate.compound {
-                (base_amount + total_tax) * rate.rate
-            } else {
-                base_amount * rate.rate
-            };
-            total_tax += tax_amount;
-        }
-
-        Ok((total_tax * 100.0).round() / 100.0)
+        // from_f64 drops bits beyond f64 precision, so 0.1_f64 becomes 0.1, not its binary expansion
+        let amount = Decimal::from_f64(amount).ok_or(ProcessingError::InvalidAmount)?;
+        self.calculate_tax_decimal(amount, db)?
+            .round_dp_with_strategy(2, RoundingStrategy::MidpointAwayFromZero)
+            .to_f64()
+            .ok_or(ProcessingError::InvalidAmount)
     }
 
+    /// Calculates the total tax amount for the scenario, unrounded.
     pub fn calculate_tax_decimal(
         &self,
         amount: Decimal,
         db: &TaxDatabase,
     ) -> Result<Decimal, ProcessingError> {
-        // Accuracy doesn't matter as much here, because we're looking for the treshold only
-        let amount_f64 = amount.to_f64().ok_or(ProcessingError::InvalidAmount)?;
-        let rates = self.get_rates(amount_f64, db)?;
+        let rates = self.get_rates(db)?;
 
-        let mut total_tax = Decimal::from(0);
-        let base_amount = amount;
+        let mut total_tax = Decimal::ZERO;
 
         for rate in rates {
-            let tax_amount = if rate.compound {
-                (base_amount + total_tax) * Decimal::from_f64(rate.rate).unwrap()
+            let rate_value = Decimal::from_f64(rate.rate).ok_or(ProcessingError::InvalidAmount)?;
+            let base = if rate.compound {
+                amount + total_tax
             } else {
-                base_amount * Decimal::from_f64(rate.rate).unwrap()
+                amount
             };
-            total_tax += tax_amount;
+            total_tax = base
+                .checked_mul(rate_value)
+                .and_then(|tax| total_tax.checked_add(tax))
+                .ok_or(ProcessingError::InvalidAmount)?;
         }
 
         Ok(total_tax)

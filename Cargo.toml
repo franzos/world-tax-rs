@@ -1,6 +1,6 @@
 [package]
 name = "world-tax"
-version = "0.5.2"
+version = "0.6.0"
 edition = "2021"
 license = "MIT"
 description = "A simple world tax calculator"
@@ -24,3 +24,6 @@ strum_macros = "0.28"
 rust_decimal = "1.37"
 rust_decimal_macros = "1.36.0"
 typeshare = "1.0.4"
+
+[profile.test]
+opt-level = 2

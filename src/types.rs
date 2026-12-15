@@ -5,7 +5,7 @@
 //! the fundamental data structures and enums needed to represent tax scenarios,
 //! trade agreements, and calculation rules.
 
-use crate::errors::InputValidationError;
+use crate::errors::{InputValidationError, ProcessingError};
 use log::debug;
 use serde::{Deserialize, Deserializer, Serialize};
 use std::collections::HashMap;
@@ -47,9 +47,9 @@ pub enum TransactionType {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum TaxCalculationType {
-    /// Use origin tax rate; below threshold
+    /// Use the seller's (origin) tax rate
     Origin,
-    /// Use destination tax rate; above threshold
+    /// Use the buyer's (destination) tax rate
     Destination,
     /// Buyer pays tax in their country
     ReverseCharge,
@@ -59,7 +59,7 @@ pub enum TaxCalculationType {
     Exempt,
     /// Tax status unknown
     None,
-    /// Calculation depends on threshold
+    /// Calculation depends on the seller's threshold status
     ThresholdBased,
 }
 
@@ -81,6 +81,8 @@ pub enum TaxType {
     QST,
     /// US State Sales Tax
     StateSalesTax,
+    /// Levy charged next to VAT, carrying the levy's name
+    Levy(String),
 }
 
 /// Different rates that can be applied for Value Added Tax.
@@ -115,6 +117,17 @@ pub enum TradeAgreementType {
     FederalState,
 }
 
+/// Seller's position relative to the destination's registration threshold.
+#[typeshare]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SellerStatus {
+    /// Above the threshold, or registered in the destination
+    AboveThreshold,
+    /// Below the threshold and not registered in the destination
+    BelowThreshold,
+}
+
 /// Override options for trade agreement application.
 #[typeshare]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -124,18 +137,6 @@ pub enum TradeAgreementOverride {
     UseAgreement(String),
     /// Force no trade agreement to be applied
     NoAgreement,
-}
-
-/// Specifies which types of goods/services an agreement applies to.
-#[typeshare]
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct AppliesTo {
-    /// Whether the agreement applies to physical goods
-    pub physical_goods: bool,
-    /// Whether the agreement applies to digital goods
-    pub digital_goods: bool,
-    /// Whether the agreement applies to services
-    pub services: bool,
 }
 
 /// Represents a trade agreement between regions or states.
@@ -148,10 +149,6 @@ pub struct TradeAgreement {
     pub r#type: TradeAgreementType,
     /// List of member regions/states
     pub members: Vec<String>,
-    /// Whether agreement applies by default
-    pub default_applicable: bool,
-    /// Types of goods/services covered
-    pub applies_to: AppliesTo,
     /// Tax rules under this agreement
     pub tax_rules: TaxRules,
 }
@@ -168,80 +165,51 @@ impl TradeAgreement {
     }
 }
 
-/// Configuration for tax calculation rules based on various thresholds and conditions.
+/// Tax calculation rule, optionally resolved by the seller's threshold status.
+///
+/// The threshold fields document the seller's annual sales threshold the rule refers to;
+/// they are never compared against a transaction amount.
 #[typeshare]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TaxRuleConfig {
-    /// Default tax calculation type
+    /// Tax calculation type; `threshold_based` selects a branch by seller status
     pub r#type: TaxCalculationType,
-    /// Tax calculation type for amounts below threshold
+    /// Tax calculation type for a seller below the threshold
     pub below_threshold: Option<TaxCalculationType>,
-    /// Tax calculation type for amounts above threshold
+    /// Tax calculation type for a seller above the threshold or registered in the destination
     pub above_threshold: Option<TaxCalculationType>,
-    /// Monetary threshold for standard goods
+    /// Seller's annual sales threshold
     pub threshold: Option<u32>,
-    /// Tax calculation type for digital products below threshold
-    pub below_threshold_digital_products: Option<TaxCalculationType>,
-    /// Tax calculation type for digital products above threshold
-    pub above_threshold_digital_products: Option<TaxCalculationType>,
-    /// Monetary threshold for digital products
-    pub threshold_digital_products: Option<u32>,
+    /// Currency of the threshold
+    pub threshold_currency: Option<String>,
+    /// What the threshold measures
+    pub threshold_note: Option<String>,
     /// Whether a resale certificate is required for special treatment
     pub requires_resale_certificate: Option<bool>,
 }
 
 impl TaxRuleConfig {
-    /// Determines the tax calculation type based on the amount and threshold
+    /// Resolves the rule to a calculation type.
     ///
-    /// # Arguments
-    /// * `amount` - The transaction amount
-    /// * `ignore_threshold` - Whether to ignore threshold-based calculations
-    pub fn by_threshold(&self, amount: u32, ignore_threshold: bool) -> &TaxCalculationType {
-        let has_threshold = self.below_threshold.is_some()
-            && self.above_threshold.is_some()
-            && self.threshold.is_some();
-        if has_threshold {
-            let rule_threshold: u32 = self.threshold.unwrap();
-            if amount < rule_threshold && !ignore_threshold {
-                return self.below_threshold.as_ref().unwrap();
-            } else {
-                return self.above_threshold.as_ref().unwrap();
-            }
-        }
-        &self.r#type
-    }
-
-    /// Determines the tax calculation type for digital products based on amount and threshold
-    pub fn by_digital_product_threshold(
+    /// A `threshold_based` rule gives `above_threshold` or `below_threshold` by seller status,
+    /// and `Destination` if that branch is missing. Any other rule type is returned as is.
+    ///
+    /// # Errors
+    ///
+    /// Returns `ProcessingError::SellerStatusRequired` for a `threshold_based` rule when
+    /// `seller_status` is `None`.
+    pub fn resolve(
         &self,
-        amount: u32,
-        ignore_threshold: bool,
-    ) -> &TaxCalculationType {
-        let has_threshold = self.below_threshold_digital_products.is_some()
-            && self.above_threshold_digital_products.is_some()
-            && self.threshold_digital_products.is_some();
-        if has_threshold {
-            let rule_threshold: u32 = self.threshold_digital_products.unwrap();
-            if amount < rule_threshold && !ignore_threshold {
-                return self.below_threshold_digital_products.as_ref().unwrap();
-            } else {
-                return self.above_threshold_digital_products.as_ref().unwrap();
-            }
+        seller_status: Option<SellerStatus>,
+    ) -> Result<TaxCalculationType, ProcessingError> {
+        if self.r#type != TaxCalculationType::ThresholdBased {
+            return Ok(self.r#type.clone());
         }
-        &self.r#type
-    }
-
-    /// Determines the appropriate tax calculation type based on product type and amount
-    pub fn by_threshold_or_digital_product_threshold(
-        &self,
-        amount: u32,
-        is_digital_product_or_service: bool,
-        ignore_threshold: bool,
-    ) -> &TaxCalculationType {
-        if is_digital_product_or_service {
-            return self.by_digital_product_threshold(amount, ignore_threshold);
-        }
-        self.by_threshold(amount, ignore_threshold)
+        let branch = match seller_status.ok_or(ProcessingError::SellerStatusRequired)? {
+            SellerStatus::AboveThreshold => &self.above_threshold,
+            SellerStatus::BelowThreshold => &self.below_threshold,
+        };
+        Ok(branch.clone().unwrap_or(TaxCalculationType::Destination))
     }
 
     /// Determines if the transaction qualifies for reseller treatment
@@ -261,8 +229,6 @@ pub struct TaxRules {
     pub internal_b2b: Option<TaxRuleConfig>,
     /// Rules for internal B2C transactions
     pub internal_b2c: Option<TaxRuleConfig>,
-    /// Rules for external exports
-    pub external_export: TaxRuleConfig,
 }
 
 /// Product-specific tax rules configuration
@@ -284,6 +250,62 @@ pub struct State {
     /// Type of tax system used in the state
     #[serde(rename = "type")]
     pub tax_type: TaxSystemType,
+    /// Where the rate data comes from
+    #[serde(default)]
+    pub source: Option<Source>,
+}
+
+/// Reference for a data entry
+#[typeshare]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Source {
+    /// URL of the authoritative source
+    pub url: String,
+    /// Date the entry takes effect (YYYY-MM-DD)
+    #[serde(default)]
+    pub effective: Option<String>,
+}
+
+/// How a country taxes digital services sold by foreign sellers to consumers
+#[typeshare]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ForeignSellerDigitalRule {
+    /// Destination tax applies from the first sale
+    Always,
+    /// Destination tax applies once the seller exceeds the registration threshold
+    ThresholdBased,
+}
+
+/// Foreign seller rule for digital services
+#[typeshare]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ForeignSellerDigital {
+    /// Rule applied to foreign sellers
+    pub rule: ForeignSellerDigitalRule,
+}
+
+/// What a levy's rate is applied to
+#[typeshare]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LevyBase {
+    /// The net price of the sale
+    Price,
+    /// The VAT charged on the sale
+    Tax,
+}
+
+/// Levy charged next to VAT as its own invoice line
+#[typeshare]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Levy {
+    /// Name of the levy as it appears on an invoice
+    pub name: String,
+    /// Rate as a decimal, applied to `base`
+    pub rate: f64,
+    /// What the rate is applied to
+    pub base: LevyBase,
 }
 
 /// Custom deserializer for handling rate values that might be boolean or numeric
@@ -335,6 +357,15 @@ pub struct Country {
     pub vat_abbr: Option<String>,
     /// Tax information for states/provinces if applicable
     pub states: Option<HashMap<String, State>>,
+    /// Foreign seller rule for digital services if the country has one
+    #[serde(default)]
+    pub foreign_seller_digital: Option<ForeignSellerDigital>,
+    /// Levies charged next to VAT on positive-rate sales
+    #[serde(default)]
+    pub levies: Option<Vec<Levy>>,
+    /// Where the rate data comes from
+    #[serde(default)]
+    pub source: Option<Source>,
 }
 
 /// Represents a geographical region for tax purposes
@@ -367,6 +398,14 @@ impl Region {
 
     /// Validates country and region codes against ISO standards
     fn validate(country: &str, region: &Option<String>) -> Result<(), InputValidationError> {
+        // Kosovo uses the user-assigned code XK, which ISO 3166-1 doesn't list
+        if country == "XK" {
+            return match region {
+                Some(code) => Err(InputValidationError::UnexpectedRegionCode(code.clone())),
+                None => Ok(()),
+            };
+        }
+
         let country_info = rust_iso3166::from_alpha2(country)
             .ok_or_else(|| InputValidationError::InvalidCountryCode(country.to_string()))?;
 
@@ -378,6 +417,11 @@ impl Region {
                 .ok_or_else(|| InputValidationError::UnexpectedRegionCode(region_code.clone()))?;
 
             let region_info = rust_iso3166::iso3166_2::from_code(region_code)
+                .filter(|_| {
+                    region_code
+                        .strip_prefix(country)
+                        .is_some_and(|rest| rest.starts_with('-'))
+                })
                 .ok_or_else(|| InputValidationError::InvalidRegionCode(region_code.clone()))?;
 
             debug!("Found region: {}", region_info.name);
@@ -405,10 +449,10 @@ pub struct TaxScenario {
     pub is_digital_product_or_service: bool,
     /// Whether the buyer has a resale certificate (relevant for B2B in US)
     pub has_resale_certificate: bool,
-    /// Whether to ignore thresholds in calculations
-    pub ignore_threshold: bool,
     /// Specific VAT rate to apply if applicable
     pub vat_rate: Option<VatRate>,
+    /// Seller's threshold status in the destination, if known
+    pub seller_status: Option<SellerStatus>,
 }
 
 /// Represents a specific tax rate and its characteristics.
@@ -421,4 +465,95 @@ pub struct TaxRate {
     pub tax_type: TaxType,
     /// Whether this tax compounds on top of other taxes
     pub compound: bool,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_country_with_source_and_foreign_seller_digital() {
+        let json = r#"{
+            "type": "vat",
+            "currency": "NOK",
+            "standard_rate": 0.25,
+            "source": {"url": "https://example.org/no", "effective": "2025-01-01"},
+            "foreign_seller_digital": {
+                "rule": "threshold_based",
+                "threshold": {"amount": 50000, "currency": "NOK"},
+                "source": {"url": "https://example.org/no-voec"}
+            },
+            "states": {
+                "NO-03": {"standard_rate": 0.25, "type": "vat", "source": {"url": "https://example.org/no-03"}}
+            }
+        }"#;
+        let country: Country = serde_json::from_str(json).expect("country should parse");
+
+        let source = country.source.expect("source should be set");
+        assert_eq!(source.url, "https://example.org/no");
+        assert_eq!(source.effective.as_deref(), Some("2025-01-01"));
+        assert_eq!(
+            country.foreign_seller_digital.map(|f| f.rule),
+            Some(ForeignSellerDigitalRule::ThresholdBased)
+        );
+        let state = &country.states.expect("states should be set")["NO-03"];
+        assert_eq!(
+            state.source.as_ref().map(|s| s.url.as_str()),
+            Some("https://example.org/no-03")
+        );
+    }
+
+    fn rule(r#type: TaxCalculationType) -> TaxRuleConfig {
+        TaxRuleConfig {
+            r#type,
+            below_threshold: Some(TaxCalculationType::Origin),
+            above_threshold: Some(TaxCalculationType::Destination),
+            threshold: Some(10000),
+            threshold_currency: Some("EUR".to_string()),
+            threshold_note: None,
+            requires_resale_certificate: None,
+        }
+    }
+
+    #[test]
+    fn resolve_threshold_rule_by_seller_status() {
+        let rule = rule(TaxCalculationType::ThresholdBased);
+        assert!(matches!(
+            rule.resolve(None),
+            Err(ProcessingError::SellerStatusRequired)
+        ));
+        assert_eq!(
+            rule.resolve(Some(SellerStatus::AboveThreshold)).ok(),
+            Some(TaxCalculationType::Destination)
+        );
+        assert_eq!(
+            rule.resolve(Some(SellerStatus::BelowThreshold)).ok(),
+            Some(TaxCalculationType::Origin)
+        );
+    }
+
+    #[test]
+    fn resolve_non_threshold_rule_ignores_seller_status() {
+        let rule = rule(TaxCalculationType::ReverseCharge);
+        for status in [
+            None,
+            Some(SellerStatus::AboveThreshold),
+            Some(SellerStatus::BelowThreshold),
+        ] {
+            assert_eq!(
+                rule.resolve(status).ok(),
+                Some(TaxCalculationType::ReverseCharge)
+            );
+        }
+    }
+
+    #[test]
+    fn resolve_threshold_rule_missing_branch_is_destination() {
+        let mut rule = rule(TaxCalculationType::ThresholdBased);
+        rule.below_threshold = None;
+        assert_eq!(
+            rule.resolve(Some(SellerStatus::BelowThreshold)).ok(),
+            Some(TaxCalculationType::Destination)
+        );
+    }
 }

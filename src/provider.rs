@@ -6,9 +6,11 @@
 //! from JSON sources.
 
 use log::debug;
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
+use rust_decimal::Decimal;
 use std::collections::HashMap;
 
-use super::types::{Country, TaxSystemType, TaxType, VatRate};
+use super::types::{Country, LevyBase, TaxSystemType, TaxType, VatRate};
 use crate::{
     errors::DatabaseError,
     types::{TaxRate, TradeAgreement},
@@ -157,6 +159,13 @@ impl TaxDatabase {
         }
     }
 
+    /// Returns the country codes in the database, sorted.
+    pub fn country_codes(&self) -> Vec<&str> {
+        let mut codes: Vec<&str> = self.countries.keys().map(String::as_str).collect();
+        codes.sort_unstable();
+        codes
+    }
+
     /// Retrieves a specific trade agreement by ID.
     ///
     /// # Arguments
@@ -185,14 +194,16 @@ impl TaxDatabase {
     ///
     /// # Returns
     ///
-    /// Returns a vector of applicable tax rates for the jurisdiction.
+    /// Returns a vector of applicable tax rates for the jurisdiction. A positive VAT line is
+    /// followed by one `TaxType::Levy` line per levy of the country, its rate a fraction of
+    /// the net price.
     ///
     /// # Errors
     ///
     /// Returns:
     /// - `DatabaseError::CountryNotFound` if the country is not found
     /// - `DatabaseError::VatRateNotFound` if a VAT rate was requested but not found
-    /// - `DatabaseError::RegionNotFound` if a region was specified but not found
+    /// - `DatabaseError::RegionNotFound` for a US or Canadian lookup without a region code
     ///
     /// # Examples
     ///
@@ -216,88 +227,53 @@ impl TaxDatabase {
         let country_data = self.get_country(country)?;
         let mut rates = Vec::new();
 
-        // Special case for US which doesn't have a specific tax system type
+        // Sales tax is levied by the states only
         if country == "US" {
-            if let Some(region_code) = region {
-                if let Some(states) = &country_data.states {
-                    if let Some(state) = states.get(region_code) {
-                        // Only add the rate if it's non-zero
-                        if state.standard_rate > 0.0 {
-                            rates.push(TaxRate {
-                                rate: state.standard_rate,
-                                tax_type: TaxType::StateSalesTax,
-                                compound: false,
-                            });
-                        }
-                    }
-                }
+            let region_code =
+                region.ok_or_else(|| DatabaseError::RegionNotFound(country.to_string()))?;
+            // States absent from the data (e.g. US-OR) levy no sales tax
+            let state = country_data
+                .states
+                .as_ref()
+                .and_then(|s| s.get(region_code));
+            if let Some(state) = state.filter(|s| s.standard_rate > 0.0) {
+                rates.push(TaxRate {
+                    rate: state.standard_rate,
+                    tax_type: TaxType::StateSalesTax,
+                    compound: false,
+                });
             }
             return Ok(rates);
         }
 
         match country_data.tax_type {
             TaxSystemType::Gst => {
-                if let Some(region_code) = region {
-                    if let Some(states) = &country_data.states {
-                        if let Some(state) = states.get(region_code) {
-                            match state.tax_type {
-                                TaxSystemType::Hst => {
-                                    rates.clear(); // Ensure no other rates exist
-                                    rates.push(TaxRate {
-                                        rate: state.standard_rate,
-                                        tax_type: TaxType::HST,
-                                        compound: false,
-                                    });
-                                }
-                                TaxSystemType::Qst => {
-                                    rates.push(TaxRate {
-                                        rate: country_data.standard_rate,
-                                        tax_type: TaxType::GST,
-                                        compound: false,
-                                    });
-                                    rates.push(TaxRate {
-                                        rate: state.standard_rate,
-                                        tax_type: TaxType::QST,
-                                        compound: true,
-                                    });
-                                }
-                                TaxSystemType::Pst => {
-                                    rates.push(TaxRate {
-                                        rate: country_data.standard_rate,
-                                        tax_type: TaxType::GST,
-                                        compound: false,
-                                    });
-                                    rates.push(TaxRate {
-                                        rate: state.standard_rate,
-                                        tax_type: TaxType::PST,
-                                        compound: true,
-                                    });
-                                }
-                                _ => {
-                                    debug!("Adding default GST rate");
-                                    rates.push(TaxRate {
-                                        rate: country_data.standard_rate,
-                                        tax_type: TaxType::GST,
-                                        compound: false,
-                                    });
-                                }
-                            }
-                        }
+                // With provincial taxes the rate depends on the province
+                if country_data.states.is_some() && region.is_none() {
+                    return Err(DatabaseError::RegionNotFound(country.to_string()));
+                }
+                let state = region.and_then(|code| country_data.states.as_ref()?.get(code));
+                let line = |rate, tax_type| TaxRate {
+                    rate,
+                    tax_type,
+                    compound: false,
+                };
+                let gst = line(country_data.standard_rate, TaxType::GST);
+                match state.map(|s| (&s.tax_type, s.standard_rate)) {
+                    // HST holds the combined federal and provincial rate.
+                    Some((TaxSystemType::Hst, rate)) => rates.push(line(rate, TaxType::HST)),
+                    Some((TaxSystemType::Pst, rate)) => {
+                        rates.extend([gst, line(rate, TaxType::PST)]);
                     }
-                } else {
-                    rates.push(TaxRate {
-                        rate: country_data.standard_rate,
-                        tax_type: TaxType::GST,
-                        compound: false,
-                    });
+                    Some((TaxSystemType::Qst, rate)) => {
+                        rates.extend([gst, line(rate, TaxType::QST)]);
+                    }
+                    _ => rates.push(gst),
                 }
             }
             TaxSystemType::Vat => self.handle_vat_rates(country_data, vat_rate, &mut rates)?,
-            TaxSystemType::Pst | TaxSystemType::Hst | TaxSystemType::Qst => {
-                self.handle_gst_rates(country_data, region, &mut rates)?
-            }
-            TaxSystemType::None => {
-                debug!("No tax system type");
+            TaxSystemType::Pst | TaxSystemType::Hst | TaxSystemType::Qst | TaxSystemType::None => {
+                debug!("No country-level tax system for {country}");
             }
         }
 
@@ -335,78 +311,31 @@ impl TaxDatabase {
                 tax_type: TaxType::VAT(rate_type.clone()),
                 compound: false,
             });
-        }
-        Ok(())
-    }
-
-    fn handle_gst_rates(
-        &self,
-        country: &Country,
-        region: Option<&str>,
-        rates: &mut Vec<TaxRate>,
-    ) -> Result<(), DatabaseError> {
-        if let Some(region_code) = region {
-            if let Some(states) = &country.states {
-                if let Some(state) = states.get(region_code) {
-                    debug!("############ Found state: {}", region_code);
-                    match state.tax_type {
-                        TaxSystemType::Hst => {
-                            // HST replaces GST, single rate
-                            rates.push(TaxRate {
-                                rate: state.standard_rate,
-                                tax_type: TaxType::HST,
-                                compound: false,
-                            });
-                        }
-                        TaxSystemType::Qst => {
-                            // Add GST first
-                            rates.push(TaxRate {
-                                rate: country.standard_rate,
-                                tax_type: TaxType::GST,
-                                compound: false,
-                            });
-                            // Then QST
-                            rates.push(TaxRate {
-                                rate: state.standard_rate,
-                                tax_type: TaxType::QST,
-                                compound: true,
-                            });
-                        }
-                        TaxSystemType::Pst => {
-                            // Only add rates if not zero-rated
-                            // Add GST first
-                            rates.push(TaxRate {
-                                rate: country.standard_rate,
-                                tax_type: TaxType::GST,
-                                compound: false,
-                            });
-                            // Then PST
-                            rates.push(TaxRate {
-                                rate: state.standard_rate,
-                                tax_type: TaxType::PST,
-                                compound: true,
-                            });
-                        }
-                        _ => {
-                            // Just GST for other cases
-                            rates.push(TaxRate {
-                                rate: country.standard_rate,
-                                tax_type: TaxType::GST,
-                                compound: false,
-                            });
-                        }
-                    }
-                    return Ok(());
-                }
+            let positive = matches!(
+                rate_type,
+                VatRate::Standard | VatRate::Reduced | VatRate::ReducedAlt | VatRate::SuperReduced
+            );
+            if positive {
+                rates.extend(country.levies.iter().flatten().map(|levy| TaxRate {
+                    rate: match levy.base {
+                        LevyBase::Price => levy.rate,
+                        LevyBase::Tax => decimal_product(levy.rate, rate_value),
+                    },
+                    tax_type: TaxType::Levy(levy.name.clone()),
+                    compound: false,
+                }));
             }
         }
-
-        // Default to just GST if no region or region not found
-        rates.push(TaxRate {
-            rate: country.standard_rate,
-            tax_type: TaxType::GST,
-            compound: false,
-        });
         Ok(())
     }
+}
+
+/// Multiplies two rates in `Decimal`, so 0.175 * 0.1 gives 0.0175 instead of 0.017499999999999998.
+fn decimal_product(a: f64, b: f64) -> f64 {
+    Decimal::from_f64(a)
+        .zip(Decimal::from_f64(b))
+        .and_then(|(a, b)| a.checked_mul(b))
+        .and_then(|p| p.to_f64())
+        // Out-of-range or non-finite input falls back to the f64 product
+        .unwrap_or(a * b)
 }

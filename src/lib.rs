@@ -6,8 +6,8 @@ pub mod types;
 
 pub use provider::TaxDatabase;
 pub use types::{
-    Region, TaxCalculationType, TaxRate, TaxScenario, TaxType, TradeAgreement,
-    TradeAgreementOverride, TransactionType, VatRate,
+    Levy, LevyBase, Region, SellerStatus, TaxCalculationType, TaxRate, TaxScenario, TaxType,
+    TradeAgreement, TradeAgreementOverride, TransactionType, VatRate,
 };
 
 pub use errors::{DatabaseError, InputValidationError, ProcessingError};

@@ -1,0 +1,1596 @@
+{
+  "countries": {
+    "AW": {
+      "standard_rate": 0.07,
+      "source": {
+        "url": "https://impuesto.aw/hoeveel-bbo-en-bavp-moet-u-betalen",
+        "effective": "2023-01-01"
+      }
+    },
+    "AX": {
+      "type": "vat",
+      "currency": "EUR",
+      "standard_rate": 0.255,
+      "source": {
+        "url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48654/ahvenanmaan-veroraja--arvonlisaverotuksessa3/",
+        "effective": "2024-09-01"
+      }
+    },
+    "BD": {
+      "type": "vat",
+      "currency": "BDT",
+      "standard_rate": 0.15,
+      "source": {
+        "url": "https://nbr.gov.bd/uploads/acts/18.pdf",
+        "effective": "2026-12-08"
+      }
+    },
+    "BF": {
+      "type": "vat",
+      "currency": "XOF",
+      "standard_rate": 0.18,
+      "reduced_rate": 0.1,
+      "source": {
+        "url": "https://www.assembleenationale.bf/storage/Loi/FU4cnAqfHyREj0BsvgaPYtIa7qTRtT8piMrO4EIN.pdf",
+        "effective": "2025-01-01"
+      }
+    },
+    "BI": {
+      "type": "vat",
+      "currency": "BIF",
+      "standard_rate": 0.18,
+      "source": {
+        "url": "https://www.obr.bi/index.php/2-non-categorise?start=76",
+        "effective": "2026-12-08"
+      }
+    },
+    "BL": {
+      "type": "none",
+      "currency": "EUR",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://www.comstbarth.fr/in/rest/annotationSVC/Attachment/attach_cmsUpload_a687c0be-3095-4dfc-8921-f4a19be57d68",
+        "effective": "2026-12-08"
+      }
+    },
+    "BM": {
+      "type": "none",
+      "currency": "BMD",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://www.gov.bm/taxes-business-bermuda",
+        "effective": "2026-12-08"
+      }
+    },
+    "BN": {
+      "type": "none",
+      "currency": "BND",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://www.mfa.gov.bn/australia-canberra/SitePages/businessinbrunei.aspx",
+        "effective": "2026-12-08"
+      }
+    },
+    "BO": {
+      "standard_rate": 0.13,
+      "source": {
+        "url": "https://www.impuestos.gob.bo/wp-content/uploads/2026/09/1.-LEY-N%C2%B0-843-08-26.pdf",
+        "effective": "1986-05-20"
+      }
+    },
+    "BS": {
+      "standard_rate": 0.1,
+      "source": {
+        "url": "https://inlandrevenue.finance.gov.bs/value-added-tax/about-vat/",
+        "effective": "2026-12-08"
+      }
+    },
+    "BT": {
+      "type": "gst",
+      "currency": "BTN",
+      "standard_rate": 0.05,
+      "source": {
+        "url": "https://www.drc.gov.bt/wp-content/uploads/2026/02/Frequently-Asked-Questions-3.pdf",
+        "effective": "2026-01-01"
+      }
+    },
+    "BZ": {
+      "type": "gst",
+      "currency": "BZD",
+      "standard_rate": 0.125,
+      "source": {
+        "url": "https://media.bts.gov.bz/uploads/General_Sales_Tax_Act_2011_f573a52314.pdf",
+        "effective": "2011-12-31"
+      }
+    },
+    "CA": {
+      "states": {
+        "CA-AB": {
+          "standard_rate": 0,
+          "type": "gst",
+          "source": {
+            "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+            "effective": "2013-04-01"
+          }
+        },
+        "CA-BC": {
+          "standard_rate": 0.07,
+          "type": "pst",
+          "source": {
+            "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst",
+            "effective": "2013-04-01"
+          }
+        },
+        "CA-MB": {
+          "standard_rate": 0.07,
+          "type": "pst",
+          "source": {
+            "url": "https://www.gov.mb.ca/finance/taxation/taxes/retail.html",
+            "effective": "2019-07-01"
+          }
+        },
+        "CA-NB": {
+          "standard_rate": 0.15,
+          "type": "hst",
+          "source": {
+            "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+            "effective": "2016-10-01"
+          }
+        },
+        "CA-NL": {
+          "standard_rate": 0.15,
+          "type": "hst",
+          "source": {
+            "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+            "effective": "2016-07-01"
+          }
+        },
+        "CA-NS": {
+          "standard_rate": 0.14,
+          "type": "hst",
+          "source": {
+            "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+            "effective": "2025-04-01"
+          }
+        },
+        "CA-NT": {
+          "standard_rate": 0,
+          "type": "gst",
+          "source": {
+            "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+            "effective": "2013-04-01"
+          }
+        },
+        "CA-NU": {
+          "standard_rate": 0,
+          "type": "gst",
+          "source": {
+            "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+            "effective": "2013-04-01"
+          }
+        },
+        "CA-ON": {
+          "standard_rate": 0.13,
+          "type": "hst",
+          "source": {
+            "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+            "effective": "2013-04-01"
+          }
+        },
+        "CA-PE": {
+          "standard_rate": 0.15,
+          "type": "hst",
+          "source": {
+            "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+            "effective": "2016-10-01"
+          }
+        },
+        "CA-QC": {
+          "standard_rate": 0.09975,
+          "type": "qst",
+          "source": {
+            "url": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/basic-rules-for-applying-the-gsthst-and-qst/tables-of-gst-and-qst-rates/",
+            "effective": "2013-01-01"
+          }
+        },
+        "CA-SK": {
+          "standard_rate": 0.06,
+          "type": "pst",
+          "source": {
+            "url": "https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax",
+            "effective": "2017-03-23"
+          }
+        },
+        "CA-YT": {
+          "standard_rate": 0,
+          "type": "gst",
+          "source": {
+            "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+            "effective": "2013-04-01"
+          }
+        }
+      }
+    },
+    "CG": {
+      "type": "vat",
+      "currency": "XAF",
+      "standard_rate": 0.18,
+      "reduced_rate": 0.05,
+      "levies": [
+        {
+          "name": "Centimes additionnels",
+          "rate": 0.05,
+          "base": "tax",
+          "source": {
+            "url": "https://www.sgg.cg/JO/2023/congo-jo-2023-06-sp.pdf",
+            "effective": "2023-12-29"
+          }
+        }
+      ],
+      "source": {
+        "url": "https://www.sgg.cg/JO/2023/congo-jo-2023-06-sp.pdf",
+        "effective": "2023-12-29"
+      }
+    },
+    "CI": {
+      "type": "vat",
+      "currency": "XOF",
+      "standard_rate": 0.18,
+      "reduced_rate": 0.09,
+      "source": {
+        "url": "https://www.fne.dgi.gouv.ci/uploads/communiques/pdf_696e12da46ae5_COMMUNIQUE_TAUX_REDUIT.pdf",
+        "effective": "2025-12-19"
+      }
+    },
+    "CK": {
+      "type": "vat",
+      "currency": "NZD",
+      "standard_rate": 0.15,
+      "source": {
+        "url": "https://www.cookislands.gov.ck/images/documents/RMD_Docs/Guides/VAT_-_Quick_reference_guide.pdf",
+        "effective": "2026-12-08"
+      }
+    },
+    "CM": {
+      "type": "vat",
+      "currency": "XAF",
+      "standard_rate": 0.175,
+      "levies": [
+        {
+          "name": "CAC",
+          "rate": 0.1,
+          "base": "tax",
+          "source": {
+            "url": "https://www.impots.cm/sites/default/files/documents/FICHE%20TVA.pdf",
+            "effective": "2026-12-08"
+          }
+        }
+      ],
+      "source": {
+        "url": "https://www.impots.cm/sites/default/files/documents/FICHE%20TVA.pdf",
+        "effective": "2026-12-08"
+      }
+    },
+    "CV": {
+      "type": "vat",
+      "currency": "CVE",
+      "standard_rate": 0.15,
+      "source": {
+        "url": "https://www.mf.gov.cv/documents/54571/591130/IVA.pdf",
+        "effective": "2004-01-01"
+      }
+    },
+    "DM": {
+      "type": "vat",
+      "currency": "XCD",
+      "standard_rate": 0.15,
+      "reduced_rate": 0.1,
+      "source": {
+        "url": "https://www.ird.gov.dm/tax-laws/value-added-tax",
+        "effective": "2006-03-01"
+      }
+    },
+    "ET": {
+      "type": "vat",
+      "currency": "ETB",
+      "standard_rate": 0.15,
+      "source": {
+        "url": "https://www.mofed.gov.et/media/filer_public/af/45/af45af2f-7959-4e8b-b736-9494dda9f017/vat_proclamation_no_1341-2016_with_annex.pdf",
+        "effective": "2024-08-21"
+      }
+    },
+    "FJ": {
+      "type": "vat",
+      "currency": "FJD",
+      "standard_rate": 0.125,
+      "source": {
+        "url": "https://www.parliament.gov.fj/wp-content/uploads/2025/07/2025-2026-Budget-Supplement.pdf",
+        "effective": "2025-08-01"
+      }
+    },
+    "FK": {
+      "type": "none",
+      "currency": "FKP",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://www.gov.fk/taxation/wp-content/uploads/sites/25/2026/02/General_Tax_Guide_Individuals_2024_onwards.pdf",
+        "effective": "2024-01-01"
+      }
+    },
+    "GA": {
+      "type": "vat",
+      "currency": "XAF",
+      "standard_rate": 0.18,
+      "reduced_rate": 0.1,
+      "source": {
+        "url": "https://gouvernement.ga/wp-content/uploads/2026/02/Journal-Officiel_n%C2%B096-Quater-du-30-decembre-2025_LOI-FIN-2026-1.pdf",
+        "effective": "2025-12-29"
+      }
+    },
+    "GF": {
+      "type": "none",
+      "currency": "EUR",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://bofip.impots.gouv.fr/bofip/341-PGP.html",
+        "effective": "2026-12-08"
+      }
+    },
+    "GG": {
+      "type": "none",
+      "currency": "GBP",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://www.gov.gg/taxpackage",
+        "effective": "2026-12-08"
+      }
+    },
+    "GH": {
+      "levies": [
+        {
+          "name": "NHIL",
+          "rate": 0.025,
+          "base": "price",
+          "source": {
+            "url": "https://gra.gov.gh/domestic-tax/tax-types/vat/",
+            "effective": "2026-01-01"
+          }
+        },
+        {
+          "name": "GETFund",
+          "rate": 0.025,
+          "base": "price",
+          "source": {
+            "url": "https://gra.gov.gh/domestic-tax/tax-types/vat/",
+            "effective": "2026-01-01"
+          }
+        }
+      ],
+      "source": {
+        "url": "https://gra.gov.gh/domestic-tax/tax-types/vat/",
+        "effective": "2026-01-01"
+      }
+    },
+    "GL": {
+      "type": "none",
+      "currency": "DKK",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://www.sullissivik.gl/Emner/B_Skatter-afgifter-og-gaeld-til-det-offentlige/Afgifter/Momsrefusion_nyt-design_Original?sc_lang=da",
+        "effective": "2026-12-08"
+      }
+    },
+    "GM": {
+      "type": "vat",
+      "currency": "GMD",
+      "standard_rate": 0.15,
+      "source": {
+        "url": "https://www.gra.gm/domestic-faqs",
+        "effective": "2026-12-08"
+      }
+    },
+    "GP": {
+      "type": "vat",
+      "currency": "EUR",
+      "standard_rate": 0.085,
+      "reduced_rate": 0.021,
+      "source": {
+        "url": "https://www.impots.gouv.fr/professionnel/impots-professionnels-dom",
+        "effective": "2026-12-08"
+      }
+    },
+    "GQ": {
+      "type": "vat",
+      "currency": "XAF",
+      "standard_rate": 0.15,
+      "reduced_rate": 0.05,
+      "source": {
+        "url": "https://www.guineaecuatorialpress.com/noticias/presentacion_oficial_de_la_nueva_ley_general_tributaria_de_guinea_ecuatorial",
+        "effective": "2024-11-19"
+      }
+    },
+    "GY": {
+      "type": "vat",
+      "currency": "GYD",
+      "standard_rate": 0.14,
+      "source": {
+        "url": "https://gra.gov.gy/tax-services/vat-services/how-to-calculate-vat/",
+        "effective": "2026-12-08"
+      }
+    },
+    "HK": {
+      "type": "none",
+      "currency": "HKD",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://www.legalhub.gov.hk/details.php?a=5&v=our-tax-system",
+        "effective": "2026-12-08"
+      }
+    },
+    "JE": {
+      "type": "gst",
+      "source": {
+        "url": "https://www.gov.je/TaxesMoney/GST/GSTCustomers/pages/gstquickguide.aspx",
+        "effective": "2026-12-08"
+      }
+    },
+    "JM": {
+      "type": "gst",
+      "currency": "JMD",
+      "standard_rate": 0.15,
+      "source": {
+        "url": "https://www.jamaicatax.gov.jm/documents/10194/24445204/GCT+_ADVANCED_GCT_Document_(amended)_032021.pdf/d9bd3526-b29a-a617-5528-27063fddb678",
+        "effective": "2020-04-01"
+      }
+    },
+    "KG": {
+      "type": "vat",
+      "currency": "KGS",
+      "standard_rate": 0.12,
+      "source": {
+        "url": "https://invest.gov.kg/en/invest-compass/taxes/taxation",
+        "effective": "2022-01-18"
+      }
+    },
+    "KH": {
+      "type": "vat",
+      "currency": "KHR",
+      "standard_rate": 0.1,
+      "source": {
+        "url": "https://www.tax.gov.kh/en/faq",
+        "effective": "2023-05-16"
+      }
+    },
+    "KI": {
+      "type": "vat",
+      "currency": "AUD",
+      "standard_rate": 0.125,
+      "source": {
+        "url": "https://www.investinkiribati.mtcic.gov.ki/step-by-step-guide-to-starting-a-business/boost-your-income",
+        "effective": "2026-12-08"
+      }
+    },
+    "KN": {
+      "type": "vat",
+      "currency": "XCD",
+      "standard_rate": 0.17,
+      "source": {
+        "url": "https://www.sknird.com/the-inland-revenue-department-confirms-return-of-vat-rate-to-17-effective-july-01-2025/",
+        "effective": "2025-07-01"
+      }
+    },
+    "KW": {
+      "type": "none",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://kdipa.gov.kw/wp-content/uploads/2025/11/Invest-in-Kuwait-Brochure-November-2025-1.pdf",
+        "effective": "2026-12-09"
+      }
+    },
+    "LA": {
+      "type": "vat",
+      "currency": "LAK",
+      "standard_rate": 0.1,
+      "source": {
+        "url": "https://www.laotradeportal.gov.la/en-gb/site/display/2800",
+        "effective": "2024-03-19"
+      }
+    },
+    "LI": {
+      "standard_rate": 0.081,
+      "source": {
+        "url": "https://www.llv.li/en/business/tax-duties-insurance/value-added-tax/vat-rates",
+        "effective": "2024-01-01"
+      }
+    },
+    "LK": {
+      "standard_rate": 0.18,
+      "source": {
+        "url": "https://www.ird.gov.lk/en/type%20of%20taxes/sitepages/value%20added%20tax%20(vat).aspx",
+        "effective": "2024-01-01"
+      }
+    },
+    "LS": {
+      "type": "vat",
+      "currency": "LSL",
+      "standard_rate": 0.15,
+      "reduced_rate": 0.1,
+      "source": {
+        "url": "https://www.rsl.org.ls/tax-rates",
+        "effective": "2026-12-08"
+      }
+    },
+    "MF": {
+      "type": "vat",
+      "currency": "EUR",
+      "standard_rate": 0.04,
+      "source": {
+        "url": "https://www.impots-saint-martin.fr/fr/6-impots-des-professionnels.html",
+        "effective": "2026-12-08"
+      }
+    },
+    "ML": {
+      "type": "vat",
+      "currency": "XOF",
+      "standard_rate": 0.18,
+      "reduced_rate": 0.05,
+      "source": {
+        "url": "https://www.dgi.gouv.ml/CGI/",
+        "effective": "2026-12-08"
+      }
+    },
+    "MO": {
+      "type": "none",
+      "currency": "MOP",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://www.consumer.gov.mo/News/Data/PDF/CH/2018/7/07201853152406_%E4%BE%86%E6%BE%B3%E6%97%85%E9%81%8A%E6%B6%88%E8%B2%BB%E9%8C%A6%E5%9B%8A-%202018%E7%89%88.pdf",
+        "effective": "2026-12-08"
+      }
+    },
+    "MQ": {
+      "type": "vat",
+      "currency": "EUR",
+      "standard_rate": 0.085,
+      "reduced_rate": 0.021,
+      "source": {
+        "url": "https://www.impots.gouv.fr/professionnel/impots-professionnels-dom",
+        "effective": "2026-12-08"
+      }
+    },
+    "MW": {
+      "type": "vat",
+      "currency": "MWK",
+      "standard_rate": 0.175,
+      "source": {
+        "url": "https://www.mra.mw/admin/storage/download_files/1767182853_NEW%20TAX%20MEASURES.pdf",
+        "effective": "2025-12-30"
+      }
+    },
+    "MY": {
+      "standard_rate": 0.08,
+      "source": {
+        "url": "https://mystods.customs.gov.my/storage/app/media/pdf/guide/guide-on-transitional-rules-for-the-change-in-st-rate-to-8-on-digital-service-provided-by-frp.pdf",
+        "effective": "2024-03-01"
+      }
+    },
+    "NC": {
+      "type": "vat",
+      "currency": "XPF",
+      "standard_rate": 0.11,
+      "source": {
+        "url": "https://dsf.gouv.nc/faq-tgc",
+        "effective": "2018-10-01"
+      }
+    },
+    "NP": {
+      "type": "vat",
+      "currency": "NPR",
+      "standard_rate": 0.13,
+      "source": {
+        "url": "https://ird.gov.np/faq/?gid=97",
+        "effective": "2026-12-08"
+      }
+    },
+    "NU": {
+      "type": "vat",
+      "currency": "NZD",
+      "standard_rate": 0.125,
+      "source": {
+        "url": "https://mof.gov.nu/wp-content/uploads/2024/04/Niue-Consumption-Tax-Act-2009.pdf",
+        "effective": "2009-04-01"
+      }
+    },
+    "PF": {
+      "type": "vat",
+      "currency": "XPF",
+      "standard_rate": 0.16,
+      "reduced_rate": 0.05,
+      "source": {
+        "url": "https://www.service-public.pf/dicp/professionnels/vos-impots/taxe-sur-la-valeur-ajoutee/",
+        "effective": "2026-12-08"
+      }
+    },
+    "PG": {
+      "type": "gst",
+      "source": {
+        "url": "https://static.irc.gov.pg/2021/December/5ExWcL-media-GST-Section-65A-Fact-Sheet.pdf",
+        "effective": "2026-12-08"
+      }
+    },
+    "PK": {
+      "standard_rate": 0.18,
+      "source": {
+        "url": "https://download1.fbr.gov.pk/Docs/202586148252375SalesTaxActupdatedupto2025-26.pdf",
+        "effective": "2023-02-14"
+      }
+    },
+    "PS": {
+      "type": "vat",
+      "currency": "ILS",
+      "standard_rate": 0.16,
+      "source": {
+        "url": "https://www.pmof.ps/documents/vat/vatLaw.23072025.pdf",
+        "effective": "2024-12-31"
+      }
+    },
+    "QA": {
+      "type": "none",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://gta.gov.qa/en/taxes-info",
+        "effective": "2026-12-08"
+      }
+    },
+    "RE": {
+      "type": "vat",
+      "currency": "EUR",
+      "standard_rate": 0.085,
+      "reduced_rate": 0.021,
+      "source": {
+        "url": "https://bofip.impots.gouv.fr/bofip/343-PGP.html",
+        "effective": "2026-12-08"
+      }
+    },
+    "SD": {
+      "type": "vat",
+      "currency": "SDG",
+      "standard_rate": 0.17,
+      "source": {
+        "url": "https://tax.gov.sd/en/newsen/",
+        "effective": "2026-12-08"
+      }
+    },
+    "SJ": {
+      "type": "none",
+      "currency": "NOK",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://lovdata.no/dokument/NL/lov/2009-06-19-58/KAPITTEL_1",
+        "effective": "2009-06-19"
+      }
+    },
+    "SL": {
+      "type": "gst",
+      "currency": "SLE",
+      "standard_rate": 0.15,
+      "source": {
+        "url": "https://nra.gov.sl/dtd/1",
+        "effective": "2009-09-01"
+      }
+    },
+    "SN": {
+      "type": "vat",
+      "currency": "XOF",
+      "standard_rate": 0.18,
+      "source": {
+        "url": "https://www.dgid.sn/loi-reglement",
+        "effective": "2026-12-08"
+      }
+    },
+    "SR": {
+      "standard_rate": 0.1,
+      "source": {
+        "url": "https://belastingdienst.sr/wp-content/uploads/2025/06/Brochure-met-een-beschrijving-van-de-BTW-wetgeving-op-hoofdlijnen-2025.pdf",
+        "effective": "2023-01-01"
+      }
+    },
+    "SX": {
+      "type": "vat",
+      "currency": "XCG",
+      "standard_rate": 0.05,
+      "source": {
+        "url": "https://www.sintmaartengov.org/Documents/Forms%20for%20Businesses/List%20TURNOVERTAX%20ORDINANCE%20Codes%20for%20Non-taxable%20turnover%20November%202021.pdf",
+        "effective": "2011-02-11"
+      }
+    },
+    "SZ": {
+      "type": "vat",
+      "currency": "SZL",
+      "standard_rate": 0.15,
+      "source": {
+        "url": "https://www.ers.org.sz/VAT/Eswatini",
+        "effective": "2026-12-08"
+      }
+    },
+    "TC": {
+      "type": "none",
+      "currency": "USD",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://investturksandcaicos.tc/wp-content/uploads/2024/05/Turks-and-Caicos-Islands-National-Investment-Policy-2023.pdf",
+        "effective": "2026-12-08"
+      }
+    },
+    "TH": {
+      "standard_rate": 0.07,
+      "source": {
+        "url": "https://www.rd.go.th/fileadmin/user_upload/news/2569thai/news18_2569.pdf",
+        "effective": "2026-10-01"
+      }
+    },
+    "TO": {
+      "type": "vat",
+      "currency": "TOP",
+      "standard_rate": 0.15,
+      "source": {
+        "url": "https://www.revenue.gov.to/consumption-tax-overview",
+        "effective": "2005-04-01"
+      }
+    },
+    "US": {
+      "states": {
+        "US-AR": {
+          "standard_rate": 0.065,
+          "source": {
+            "url": "https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/",
+            "effective": "2013-07-01"
+          }
+        },
+        "US-AZ": {
+          "standard_rate": 0.056,
+          "source": {
+            "url": "https://www.azjlbc.gov/revenues/25taxbk.pdf",
+            "effective": "2013-06-01"
+          }
+        },
+        "US-CA": {
+          "standard_rate": 0.0725,
+          "source": {
+            "url": "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+            "effective": "2026-12-08"
+          }
+        },
+        "US-CT": {
+          "standard_rate": 0.0635,
+          "source": {
+            "url": "https://portal.ct.gov/drs/sales-tax/tax-information",
+            "effective": "2026-12-08"
+          }
+        },
+        "US-LA": {
+          "standard_rate": 0.05,
+          "source": {
+            "url": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/what-is-the-sales-tax-rate-in-louisiana/",
+            "effective": "2025-01-01"
+          }
+        },
+        "US-ME": {
+          "standard_rate": 0.055,
+          "source": {
+            "url": "https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates",
+            "effective": "2013-10-01"
+          }
+        },
+        "US-NC": {
+          "standard_rate": 0.0475,
+          "source": {
+            "url": "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/historical-total-general-state-local-and-transit-sales-and-use-tax-rates",
+            "effective": "2011-07-01"
+          }
+        },
+        "US-NJ": {
+          "standard_rate": 0.06625,
+          "source": {
+            "url": "https://www.nj.gov/treasury/taxation/streamlined.shtml",
+            "effective": "2018-01-01"
+          }
+        },
+        "US-NM": {
+          "standard_rate": 0.04875,
+          "source": {
+            "url": "https://www.tax.newmexico.gov/wp-content/uploads/2023/08/July-2023_GRT-Filers-Kit.pdf",
+            "effective": "2023-07-01"
+          }
+        },
+        "US-OH": {
+          "standard_rate": 0.0575,
+          "source": {
+            "url": "https://dam.assets.ohio.gov/image/upload/v1768508046/tax.ohio.gov/communications/publications/annual_reports/2025annualreport.pdf",
+            "effective": "2013-09-01"
+          }
+        },
+        "US-SD": {
+          "standard_rate": 0.042,
+          "source": {
+            "url": "https://dor.sd.gov/businesses/taxes/sales-use-tax/",
+            "effective": "2023-07-01"
+          }
+        },
+        "US-UT": {
+          "standard_rate": 0.061,
+          "source": {
+            "url": "https://le.utah.gov/interim/2024/pdf/00002306.pdf",
+            "effective": "2019-04-01"
+          }
+        },
+        "US-VA": {
+          "standard_rate": 0.053,
+          "source": {
+            "url": "https://www.tax.virginia.gov/retail-sales-and-use-tax",
+            "effective": "2013-07-01"
+          }
+        }
+      }
+    },
+    "VC": {
+      "type": "vat",
+      "currency": "XCD",
+      "standard_rate": 0.16,
+      "reduced_rate": 0.11,
+      "source": {
+        "url": "https://ird.gov.vc/index.php/taxes",
+        "effective": "2026-12-08"
+      }
+    },
+    "VG": {
+      "type": "none",
+      "currency": "USD",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://bvi.gov.vg/departments/inland-revenue-department-0",
+        "effective": "2026-12-08"
+      }
+    },
+    "WF": {
+      "type": "none",
+      "currency": "XPF",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://wallis-et-futuna.wf/investir",
+        "effective": "2026-12-08"
+      }
+    },
+    "YT": {
+      "type": "none",
+      "currency": "EUR",
+      "standard_rate": 0,
+      "source": {
+        "url": "https://bofip.impots.gouv.fr/bofip/341-PGP.html/identifiant=BOI-TVA-GEO-20-20210813",
+        "effective": "2026-12-08"
+      }
+    },
+    "ZW": {
+      "standard_rate": 0.155,
+      "source": {
+        "url": "https://www.zimra.co.zw/public-notices?download=4441%3Apublic-notice-07-of-2026-change-of-vat-rate-on-submission-of-return-category-a",
+        "effective": "2026-01-01"
+      }
+    }
+  },
+  "foreign_seller_digital": {
+    "AE": {
+      "rule": "always",
+      "source": {
+        "url": "https://tax.gov.ae/en/taxes/Vat/vat.topics/registration.for.vat.aspx",
+        "effective": "2018-01-01"
+      }
+    },
+    "AM": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.arlis.am/en/acts/205620",
+        "effective": "2021-11-17"
+      }
+    },
+    "AT": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "AU": {
+      "rule": "threshold_based",
+      "threshold": "AUD 75,000 GST turnover from Australia-connected sales (12 months)",
+      "source": {
+        "url": "https://business.gov.au/finance/tax/international-tax",
+        "effective": "2017-07-01"
+      }
+    },
+    "BE": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "BG": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "BH": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.lloc.gov.bh/Legislation/HTM/L4818",
+        "effective": "2019-01-01"
+      }
+    },
+    "BS": {
+      "rule": "always",
+      "source": {
+        "url": "https://inlandrevenue.finance.gov.bs/wp-content/uploads/2024/11/Value-Added-Tax-Act.pdf",
+        "effective": "2019-07-01"
+      }
+    },
+    "CA": {
+      "rule": "threshold_based",
+      "threshold": "CAD 30,000 of taxable supplies of digital products/services to Canadian consumers in any 12 months",
+      "source": {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/digital-economy-gsthst/find-out-need-register/cross-border-threshold-amounts.html",
+        "effective": "2021-07-01"
+      }
+    },
+    "CH": {
+      "rule": "threshold_based",
+      "threshold": "CHF 100,000 worldwide turnover per year",
+      "source": {
+        "url": "https://www.estv.admin.ch/en/questions-answers-vat",
+        "effective": "2018-01-01"
+      }
+    },
+    "CI": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.dgi.gouv.ci/assets/documents/note_explicative_03949_version_anglaise.pdf",
+        "effective": "2022-01-01"
+      }
+    },
+    "CL": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.sii.cl/vat/index.html",
+        "effective": "2020-06-01"
+      }
+    },
+    "CO": {
+      "rule": "always",
+      "source": {
+        "url": "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0051_2018.htm",
+        "effective": "2018-07-01"
+      }
+    },
+    "CY": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "CZ": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "DE": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "DK": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "EE": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "EG": {
+      "rule": "threshold_based",
+      "threshold": "EGP 500,000 of remote-service sales in any 12 months (professional and consultancy services: from the first sale)",
+      "source": {
+        "url": "https://www.eta.gov.eg/sites/default/files/2023-03/digital-service-guide-english.pdf",
+        "effective": "2023-06-01"
+      }
+    },
+    "ES": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "FI": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "FR": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "GB": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat",
+        "effective": "2012-12-01"
+      }
+    },
+    "GE": {
+      "rule": "always",
+      "source": {
+        "url": "https://nr.rs.ge/",
+        "effective": "2021-10-01"
+      }
+    },
+    "GR": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "HR": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "HU": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "IE": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "IN": {
+      "rule": "always",
+      "source": {
+        "url": "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter6/section24_v1.00.html",
+        "effective": "2017-07-01"
+      }
+    },
+    "IS": {
+      "rule": "threshold_based",
+      "threshold": "ISK 2,000,000 of sales to Icelandic buyers in 12 months",
+      "source": {
+        "url": "https://www.skatturinn.is/english/companies/value-added-tax/",
+        "effective": "2026-12-08"
+      }
+    },
+    "IT": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "JP": {
+      "rule": "threshold_based",
+      "threshold": "JPY 10 million of taxable sales (B2C electronic services into Japan) in the base period",
+      "source": {
+        "url": "https://www.nta.go.jp/english/taxes/consumption_tax/0024006-219.pdf",
+        "effective": "2015-10-01"
+      }
+    },
+    "KE": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.kra.go.ke/helping-tax-payers/faqs/vat-on-digital-marketplace-supply",
+        "effective": "2020-10-09"
+      }
+    },
+    "KH": {
+      "rule": "threshold_based",
+      "threshold": "KHR 250 million annual turnover, or KHR 60 million in any 3 consecutive months of the calendar year",
+      "source": {
+        "url": "https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/b0766b9e-34c4-4bee-a0e1-8d33d7bcf2d5",
+        "effective": "2022-04-01"
+      }
+    },
+    "KR": {
+      "rule": "always",
+      "source": {
+        "url": "https://elaw.klri.re.kr/eng_mobile/viewer.do?hseq=64490&type=part&key=20",
+        "effective": "2015-07-01"
+      }
+    },
+    "KZ": {
+      "rule": "always",
+      "source": {
+        "url": "https://old.adilet.zan.kz/rus/docs/K2500000214",
+        "effective": "2026-01-01"
+      }
+    },
+    "LI": {
+      "rule": "threshold_based",
+      "threshold": "CHF 100,000 worldwide turnover per year",
+      "source": {
+        "url": "https://www.llv.li/en/national-administration/fiscal-authority/value-added-tax/who-is-subject-to-vat-",
+        "effective": "2026-12-08"
+      }
+    },
+    "LK": {
+      "rule": "threshold_based",
+      "threshold": "LKR 60 million in any 12 consecutive months, or LKR 15 million in any quarter",
+      "source": {
+        "url": "https://www.ird.gov.lk/en/Lists/Latest%20News%20%20Notices/Attachments/799/PN_VAT_2026-03_New_E.pdf",
+        "effective": "2026-07-01"
+      }
+    },
+    "LT": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "LU": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "LV": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "MA": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.tax.gov.ma/wps/wcm/connect/2e558204-7f73-4639-8b97-7b34205192cb/Communiqu%C3%A9+_TVA+num%C3%A9rique++_2026-FR.pdf?MOD=AJPERES",
+        "effective": "2026-06-11"
+      }
+    },
+    "MK": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.ujp.gov.mk/mk/javnost/soopstenija/pogledni/979",
+        "effective": "2024-01-01"
+      }
+    },
+    "MT": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "MU": {
+      "rule": "threshold_based",
+      "threshold": "MUR 3 million annual turnover of taxable supplies",
+      "source": {
+        "url": "https://www.mra.mu/download/VATAct.pdf",
+        "effective": "2026-10-01"
+      }
+    },
+    "MX": {
+      "rule": "always",
+      "source": {
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5581292&fecha=09/12/2019",
+        "effective": "2020-06-01"
+      }
+    },
+    "MY": {
+      "rule": "threshold_based",
+      "threshold": "MYR 500,000 of digital services to Malaysian consumers in 12 months",
+      "source": {
+        "url": "https://mystods.customs.gov.my/storage/app/media/pdf/guide/Guide%20on%20Digital%20Service_V2.1_01022021.pdf",
+        "effective": "2020-01-01"
+      }
+    },
+    "NL": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "NO": {
+      "rule": "threshold_based",
+      "threshold": "NOK 50,000 of sales to Norwegian consumers in 12 months",
+      "source": {
+        "url": "https://www.skatteetaten.no/globalassets/bedrift-og-organisasjon/voec/voec-guidelines-mars-2024.pdf",
+        "effective": "2026-12-08"
+      }
+    },
+    "NZ": {
+      "rule": "threshold_based",
+      "threshold": "NZD 60,000 of supplies to New Zealand customers in the last or next 12 months",
+      "source": {
+        "url": "https://www.ird.govt.nz/gst/gst-for-overseas-businesses/supplying-remote-services-into-new-zealand",
+        "effective": "2016-10-01"
+      }
+    },
+    "OM": {
+      "rule": "always",
+      "source": {
+        "url": "https://tms.taxoman.gov.om/portal/documents/20126/1414820/VAT+Taxpayer+Guide+(Electronic+Commerce).pdf/70d52b04-4177-2fe8-2d1c-836d6d831466?t=1733169614944",
+        "effective": "2021-04-16"
+      }
+    },
+    "PE": {
+      "rule": "always",
+      "source": {
+        "url": "https://orientacion.sunat.gob.pe/igv-servicios-digitales",
+        "effective": "2024-12-01"
+      }
+    },
+    "PL": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "PT": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "RO": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "RU": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.nalog.gov.ru/rn77/taxation/taxes/nds/12398552/",
+        "effective": "2022-10-01"
+      }
+    },
+    "SA": {
+      "rule": "always",
+      "source": {
+        "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Electronic-Commerce-under-VAT-Provisions.pdf",
+        "effective": "2018-01-01"
+      }
+    },
+    "SE": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "SG": {
+      "rule": "threshold_based",
+      "threshold": "SGD 1 million global turnover AND SGD 100,000 of B2C remote services/low-value goods to Singapore (calendar year, or expected in next 12 months)",
+      "source": {
+        "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses",
+        "effective": "2020-01-01"
+      }
+    },
+    "SI": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "SK": {
+      "rule": "always",
+      "source": {
+        "url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+        "effective": "2015-01-01"
+      }
+    },
+    "SN": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.dgid.sn/articles/application-of-digital-vat-starting-from-july-1-2024",
+        "effective": "2024-07-01"
+      }
+    },
+    "TH": {
+      "rule": "threshold_based",
+      "threshold": "THB 1.8 million of e-service income from Thai non-VAT registrants per calendar year (cash basis)",
+      "source": {
+        "url": "https://www.boi.go.th/upload/content/guidebook_617a70536ae5d.pdf",
+        "effective": "2021-09-01"
+      }
+    },
+    "TR": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.3065.pdf",
+        "effective": "2018-01-01"
+      }
+    },
+    "TW": {
+      "rule": "threshold_based",
+      "threshold": "TWD 600,000 of annual e-service sales to Taiwanese individuals (previous or current year)",
+      "source": {
+        "url": "https://www.etax.nat.gov.tw/etwmain/en/cbec-tax-area/business-tax/taxation-system-intro/q-and-a/OgevYEJ",
+        "effective": "2025-04-07"
+      }
+    },
+    "TZ": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.tra.go.tz/images/uploads/regulations/GN_NO_478Q_THE_VALUE_ADDED_TAX_REGISTRATION_OF_NON-RESIDENT_ELECTRONIC_SERVICE_SUPPLIERS_REGULATIONS_2022-1_2.pdf",
+        "effective": "2022-07-01"
+      }
+    },
+    "UG": {
+      "rule": "threshold_based",
+      "threshold": "UGX 37.5 million of electronic services to non-registered persons in any 3 consecutive months (UGX 150 million a year)",
+      "source": {
+        "url": "https://ura.go.ug/en/ura-taps-into-the-digital-economy-to-increase-revenue-collection/",
+        "effective": "2021-07-01"
+      }
+    },
+    "UZ": {
+      "rule": "always",
+      "source": {
+        "url": "https://lex.uz/ru/docs/4674893",
+        "effective": "2020-01-01"
+      }
+    },
+    "XK": {
+      "rule": "always",
+      "source": {
+        "url": "https://www.atk-ks.org/en/furnizimet-elektronike/sherbimet-digjitale-nga-kompanite-e-huaja/",
+        "effective": "2015-09-01"
+      }
+    },
+    "ZA": {
+      "rule": "threshold_based",
+      "threshold": "ZAR 2.3 million of electronic services supplied in South Africa in any 12 months",
+      "source": {
+        "url": "https://www.sars.gov.za/types-of-tax/value-added-tax/register-for-vat/",
+        "effective": "2026-04-01"
+      }
+    },
+    "ZW": {
+      "rule": "threshold_based",
+      "threshold": "USD 25,000 of taxable supplies in any 12 months",
+      "source": {
+        "url": "https://www.zimra.co.zw/public-notices?download=4438%3Apublic-notice-05-of-2026-digital-services-tax-vat",
+        "effective": "2026-01-01"
+      }
+    }
+  },
+  "unknown": {
+    "AF": {
+      "reason": "No official rate page found; Afghanistan levies a multi-rate Business Receipts Tax (secondary sources say 4%/5%/10% by sector) rather than a single VAT, and a 10% VAT law was never put into operation."
+    },
+    "AG": {
+      "reason": "No current official confirmation: IRD pages and forms still show 15% ABST; the 2024 Budget Statement (ab.gov.ag) only proposes 17%; secondary sources say 17% ABST from 2024-01-01."
+    },
+    "AQ": {
+      "reason": "Uninhabited territory."
+    },
+    "AS": {
+      "reason": "No official source checked; American Samoa has no VAT or general sales tax per secondary sources, only excise and gross receipts-style business taxes."
+    },
+    "BJ": {
+      "reason": "Official DGI sources unreachable (impots.finances.gouv.bj page 404, api.impots.bj does not resolve); secondary sources say 18% VAT (CGI 2026 art. 241)."
+    },
+    "BQ": {
+      "reason": "No single national rate: ABB differs by island (Bonaire 8% goods / 6% services, Sint Eustatius and Saba 6% / 4% per Belastingdienst Caribisch Nederland), and the data model takes one standard rate for BQ."
+    },
+    "BR": {
+      "reason": "No single national rate: state ICMS rates differ by state and the CBS and IBS that replace them are at test rates in 2026 (LC 214/2025)."
+    },
+    "BV": {
+      "reason": "Uninhabited territory."
+    },
+    "CC": {
+      "reason": "Official ATO pages block automated fetches; ATO LCR 2016/1 (per search) lists the Cocos (Keeling) Islands outside the GST indirect tax zone."
+    },
+    "CD": {
+      "reason": "DGI site (dgi.gouv.cd) times out and the Ministry of Budget report only shows 16% on imports next to an unexplained 8% row; secondary sources say 16% VAT, with new reduced rates from the 2026 amending finance law."
+    },
+    "CF": {
+      "reason": "No reachable official source found; secondary sources (WTO review, advisory sites) say 19% VAT with a 5% reduced rate."
+    },
+    "CU": {
+      "reason": "No official source found; secondary sources say Cuba has no VAT but a 10% sales and services tax (Ley 113) with special rates, and reports of a VAT planned for 2027."
+    },
+    "CX": {
+      "reason": "Official ATO pages block automated fetches; ATO LCR 2016/1 (per search) lists Christmas Island outside the GST indirect tax zone."
+    },
+    "DJ": {
+      "reason": "Official copies of the 2015 finance law and CGI (budget.gouv.dj, ministere-finances.dj) are behind a bot challenge; secondary sources say 10% VAT, up from 7%."
+    },
+    "EH": {
+      "reason": "Disputed territory with no tax data of its own."
+    },
+    "ER": {
+      "reason": "No official source found; secondary sources say a sales tax of 5%, 10% or 12% by category, not a VAT."
+    },
+    "FM": {
+      "reason": "No national VAT; consumption taxes are state-level sales taxes with differing rates, and no official source was found."
+    },
+    "GD": {
+      "reason": "Official IRD site (ird.gd) redirects to Facebook and no official page stating the rate was found; secondary sources say 15% VAT."
+    },
+    "GI": {
+      "reason": "No VAT, but a 15% Transaction Tax on goods at import or manufacture replaced import duty on 2026-07-15 (rising to 16% and 17%); not a sales tax, and no official gov.gi page confirmed it."
+    },
+    "GN": {
+      "reason": "Official sources unreachable (dgi.gov.gn refuses connections, mbudget.gov.gn behind a bot challenge); secondary sources say 18% VAT (CGI art. 373)."
+    },
+    "GS": {
+      "reason": "Uninhabited territory with no tax data of its own."
+    },
+    "GU": {
+      "reason": "No VAT or sales tax; Guam's Business Privilege Tax is a gross receipts tax on businesses (4% from 2026-10-01 per secondary sources), not a consumption tax, and no official guamtax.com page was confirmed."
+    },
+    "GW": {
+      "reason": "Only state news agency and customs pages behind a bot challenge found; secondary sources say IVA at 19% (10% reduced) from 2025-01-01, replacing the 19% IGV."
+    },
+    "HM": {
+      "reason": "Uninhabited territory."
+    },
+    "HT": {
+      "reason": "Official DGI site (dgi.gouv.ht) unreachable; secondary sources say 10% TCA (Code Fiscal art. 186, in force 2026-10-01)."
+    },
+    "IO": {
+      "reason": "Territory with no permanent civilian population and no tax data of its own."
+    },
+    "IQ": {
+      "reason": "No official source found; secondary sources say Iraq has no VAT or general sales tax, only sector-specific sales taxes (e.g. 10% on first-class hotels and restaurants, 20% on mobile top-ups), and the General Commission for Taxes site was unreachable."
+    },
+    "IR": {
+      "reason": "Official tax administration sites (tax.gov.ir, intamedia.ir) unreachable or show only outdated texts; secondary sources say 10% VAT for 1405 (9% base plus 1 point under the budget law)."
+    },
+    "KM": {
+      "reason": "Official CGI on dgi.gouv.km does not resolve and the investment portal copy is 404; secondary sources say 10% taxe sur la consommation (a broad sales tax, not a VAT)."
+    },
+    "KP": {
+      "reason": "No official source found; North Korea publishes no accessible tax rates and has no known VAT."
+    },
+    "KY": {
+      "reason": "Official site gov.ky blocks automated fetches (HTTP 403); secondary sources and search snippets of gov.ky say no direct taxes and revenue from import duties, stamp duties and fees, i.e. no VAT/sales tax."
+    },
+    "LR": {
+      "reason": "LRA notice of 2026-04-07 sets GST on services at 13% from 2026-05-01 but does not state the rate on goods; VAT is due to replace GST on 2027-01-01."
+    },
+    "LY": {
+      "reason": "No official Libyan source found stating there is no general consumption tax; secondary sources (PwC, Grant Thornton) say Libya has no VAT or sales tax."
+    },
+    "MH": {
+      "reason": "Consumption Tax Act 2025 (secondary sources: 12% standard rate) was passed but its commencement date could not be confirmed from an official source; previously no VAT."
+    },
+    "MP": {
+      "reason": "No official source checked; the Northern Mariana Islands levy a business gross revenue tax rather than a VAT or general sales tax per secondary sources."
+    },
+    "MR": {
+      "reason": "Official CGI on finances.gov.mr times out; secondary sources say 16% VAT (CGI art. 230)."
+    },
+    "MS": {
+      "reason": "Conflicting official sources: invest.gov.ms says no VAT or similar GST, but the Customs Duties and Consumption Tax Act (Cap. 17.05) levies a consumption tax on all imported and locally produced goods."
+    },
+    "MZ": {
+      "reason": "Official sources unreachable (parlamento.mz refuses connections, at.gov.mz renders no content); secondary sources say 16% IVA (5% reduced) under Lei 22/2022."
+    },
+    "NE": {
+      "reason": "DGI site in maintenance and the finance ministry's documents did not download; secondary sources say 19% VAT."
+    },
+    "NF": {
+      "reason": "Official ATO and infrastructure.gov.au pages block or time out on automated fetches; ATO sources (per search) say Australian GST does not apply and the Norfolk Island GST was repealed on 2016-07-01."
+    },
+    "NR": {
+      "reason": "No official statement found that Nauru has no general consumption tax; secondary sources and the Nauru Revenue Office forms list only employment/services and business profit taxes."
+    },
+    "PM": {
+      "reason": "French VAT does not apply (BOFiP BOI-TVA-CHAMP-20-10) and the territory has its own code local des impots, but no official source found stating whether it levies a general consumption tax."
+    },
+    "PN": {
+      "reason": "No official source found for Pitcairn's consumption tax status."
+    },
+    "PW": {
+      "reason": "Official palaugov.pw page blocks automated fetches; its search snippet and secondary sources say 10% Palau Goods and Services Tax from 2023-01-01."
+    },
+    "SB": {
+      "reason": "No VAT yet (VAT bill pending, 15% proposed); goods tax (10% domestic, 15% imports) and a sales tax on listed services do not map to a single standard rate."
+    },
+    "SH": {
+      "reason": "Code covers three territories with separate tax laws; no official source found, secondary sources say St Helena has no VAT or sales tax but levies customs duty."
+    },
+    "SM": {
+      "reason": "No VAT; a single-stage import tax (imposta monofase, 17% ordinary rate per secondary sources) applies instead, and the official agency.sm site refused connections."
+    },
+    "SO": {
+      "reason": "Only a state news agency report found, no Ministry of Finance text; secondary sources say a 5% federal sales tax since 2024-08-18, with regional variation."
+    },
+    "SS": {
+      "reason": "No single standard rate: official 2017/18 Financial Act shows category sales tax rates (1% to 20%); a VAT is announced but has no confirmed rate or start date."
+    },
+    "ST": {
+      "reason": "Only a state news agency report found, no official tax authority or gazette text; secondary sources say 15% IVA since 2023-06-01."
+    },
+    "SY": {
+      "reason": "No official source found; secondary sources say Syria has no VAT in force and a draft general sales tax law (5% base rate) is pending, with selective consumption taxes and a spending fee applying meanwhile."
+    },
+    "TD": {
+      "reason": "No reachable official source found (dgi.td 403, impots.td unreachable); secondary sources say 18% VAT."
+    },
+    "TF": {
+      "reason": "Uninhabited territory (no permanent population)."
+    },
+    "TG": {
+      "reason": "OTR VAT leaflet returns HTTP 500 and the 2026 cahier fiscal does not state the rate; secondary sources say a single 18% VAT (CGI art. 195)."
+    },
+    "TJ": {
+      "reason": "Official Tax Committee site (andoz.tj) refuses connections; secondary sources say 14% VAT from 2024-01-01 to 2026-12-31, falling to 13% from 2027-01-01 under Tax Code art. 264 and art. 397(4)."
+    },
+    "TK": {
+      "reason": "No official source found for Tokelau's consumption tax status."
+    },
+    "TL": {
+      "reason": "No official page confirming the current rate could be opened (tradeinvest.tl unreachable, attl.gov.tl only shows a 2002 consolidation); secondary sources say no VAT, a 2.5% sales tax on imports and domestic goods plus a 5% services tax, with a draft VAT law under consultation in 2026."
+    },
+    "TM": {
+      "reason": "Official sources (mejlis.gov.tm Tax Code) refuse connections; secondary sources say 15% VAT under Tax Code art. 103."
+    },
+    "TV": {
+      "reason": "Conflicting official figures: 2022 revised Consumption Tax Regulations say 4%, Ministry of Finance 2017 financial statements say 7%; regulations PDF blocked automated fetch."
+    },
+    "UM": {
+      "reason": "Uninhabited territory (no permanent population)."
+    },
+    "VA": {
+      "reason": "No official source found; secondary sources say Vatican City is outside Italian and EU VAT."
+    },
+    "VI": {
+      "reason": "No VAT or sales tax; the only broad tax is a 5% gross receipts tax on businesses (bir.vi.gov), which is a business turnover tax rather than a consumption tax charged on sales, so it fits neither vat nor none."
+    },
+    "VU": {
+      "reason": "Official Customs and Inland Revenue site did not resolve (DNS); secondary sources say 15% VAT since 2018-01-01."
+    },
+    "WS": {
+      "reason": "Official revenue.gov.ws site unreachable (connection refused/timeout); its search snippet and secondary sources say 15% VAGST."
+    },
+    "YE": {
+      "reason": "Official Tax Authority site (tax.gov.ye) does not state the rate on any page found and administration is split during the conflict; secondary sources say a 5% general sales tax under Law No. 19 of 2001 as amended by Law No. 42 of 2005."
+    }
+  }
+}

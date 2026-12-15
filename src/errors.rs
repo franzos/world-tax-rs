@@ -46,6 +46,8 @@ pub enum ProcessingError {
     DatabaseError(DatabaseError),
     #[error("Invalid amount")]
     InvalidAmount,
+    #[error("Seller status required: destination applies a registration threshold")]
+    SellerStatusRequired,
 }
 
 impl From<InputValidationError> for ProcessingError {

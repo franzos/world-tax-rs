@@ -1,0 +1,3059 @@
+[
+  {
+    "id": "eu-de-fr-b2b-goods",
+    "tags": [
+      "eu-b2b",
+      "eu-goods"
+    ],
+    "source": {
+      "country": "DE"
+    },
+    "destination": {
+      "country": "FR"
+    },
+    "transaction": "b2b",
+    "digital": false,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/cross-border-vat/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "No VAT is charged to a business customer with a valid EU VAT number; the buyer accounts for it."
+  },
+  {
+    "id": "eu-de-fr-b2c-goods-below",
+    "tags": [
+      "eu-b2c-below",
+      "eu-goods"
+    ],
+    "source": {
+      "country": "DE"
+    },
+    "destination": {
+      "country": "FR"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "19.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Below EUR 10,000 the supplier's VAT applies (OSS page); German standard rate 19% per the Commission's list of VAT rates."
+  },
+  {
+    "id": "eu-de-fr-b2c-goods-above",
+    "tags": [
+      "eu-b2c-above",
+      "eu-goods"
+    ],
+    "source": {
+      "country": "DE"
+    },
+    "destination": {
+      "country": "FR"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "20.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Above EUR 10,000 the sale is taxed where transport ends (OSS page); French standard rate 20% per the Commission's list of VAT rates."
+  },
+  {
+    "id": "eu-de-fr-b2c-digital-below",
+    "tags": [
+      "eu-b2c-below",
+      "eu-digital"
+    ],
+    "source": {
+      "country": "DE"
+    },
+    "destination": {
+      "country": "FR"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "19.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Below EUR 10,000 TBE services take the supplier's VAT (OSS page); German standard rate 19% per the Commission's list of VAT rates."
+  },
+  {
+    "id": "eu-de-fr-b2c-digital-above",
+    "tags": [
+      "eu-b2c-above",
+      "eu-digital"
+    ],
+    "source": {
+      "country": "DE"
+    },
+    "destination": {
+      "country": "FR"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "20.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Above EUR 10,000 TBE services are taxed in the customer's state (OSS page); French standard rate 20% per the Commission's list of VAT rates."
+  },
+  {
+    "id": "eu-de-fr-b2c-goods-status-unset",
+    "tags": [
+      "eu-seller-status-required"
+    ],
+    "source": {
+      "country": "DE"
+    },
+    "destination": {
+      "country": "FR"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_error": "seller_status_required",
+    "source_url": "https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en",
+    "checked": "2026-12-08",
+    "note": "The applicable VAT depends on the EUR 10,000 threshold, so an unset seller status is an error."
+  },
+  {
+    "id": "digital-at-b2c",
+    "tags": [
+      "digital-AT"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "AT"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "20.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Austria standard rate 20% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-be-b2c",
+    "tags": [
+      "digital-BE"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "BE"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "21.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Belgium standard rate 21% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-bg-b2c",
+    "tags": [
+      "digital-BG"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "BG"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "20.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Bulgaria standard rate 20% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-cy-b2c",
+    "tags": [
+      "digital-CY"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "CY"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "19.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Cyprus standard rate 19% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-cz-b2c",
+    "tags": [
+      "digital-CZ"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "CZ"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "21.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Czechia standard rate 21% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-de-b2c",
+    "tags": [
+      "digital-DE"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "DE"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "19.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Germany standard rate 19% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-dk-b2c",
+    "tags": [
+      "digital-DK"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "DK"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "25.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Denmark standard rate 25% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-ee-b2c",
+    "tags": [
+      "digital-EE"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "EE"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "24.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Estonia standard rate 24% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-es-b2c",
+    "tags": [
+      "digital-ES"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "ES"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "21.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Spain standard rate 21% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-fi-b2c",
+    "tags": [
+      "digital-FI"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "FI"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "25.50",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Finland standard rate 25.5% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-fr-b2c",
+    "tags": [
+      "digital-FR"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "FR"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "20.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "France standard rate 20% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-gr-b2c",
+    "tags": [
+      "digital-GR"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "GR"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "24.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Greece standard rate 24% per the Commission's list of VAT rates (EL in TEDB); a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-hr-b2c",
+    "tags": [
+      "digital-HR"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "HR"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "25.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Croatia standard rate 25% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-hu-b2c",
+    "tags": [
+      "digital-HU"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "HU"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "27.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Hungary standard rate 27% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-ie-b2c",
+    "tags": [
+      "digital-IE"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "IE"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "23.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Ireland standard rate 23% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-it-b2c",
+    "tags": [
+      "digital-IT"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "IT"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "22.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Italy standard rate 22% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-lt-b2c",
+    "tags": [
+      "digital-LT"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "LT"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "21.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Lithuania standard rate 21% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-lu-b2c",
+    "tags": [
+      "digital-LU"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "LU"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "17.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Luxembourg standard rate 17% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-lv-b2c",
+    "tags": [
+      "digital-LV"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "LV"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "21.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Latvia standard rate 21% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-mt-b2c",
+    "tags": [
+      "digital-MT"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "MT"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Malta standard rate 18% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-nl-b2c",
+    "tags": [
+      "digital-NL"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "NL"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "21.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Netherlands standard rate 21% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-pl-b2c",
+    "tags": [
+      "digital-PL"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "PL"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "23.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Poland standard rate 23% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-pt-b2c",
+    "tags": [
+      "digital-PT"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "PT"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "23.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Portugal standard rate 23% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-ro-b2c",
+    "tags": [
+      "digital-RO"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "RO"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "21.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Romania standard rate 21% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-se-b2c",
+    "tags": [
+      "digital-SE"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "SE"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "25.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Sweden standard rate 25% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-si-b2c",
+    "tags": [
+      "digital-SI"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "SI"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "22.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Slovenia standard rate 22% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "digital-sk-b2c",
+    "tags": [
+      "digital-SK"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "SK"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "23.00",
+    "source_url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "checked": "2026-12-08",
+    "note": "Slovakia standard rate 23% per the Commission's list of VAT rates; a non-EU seller owes it from the first sale (non-Union OSS)."
+  },
+  {
+    "id": "ca-ab-domestic-b2c",
+    "tags": [
+      "ca-ab"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-AB"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-AB"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "5.00",
+    "expected_rates": [
+      {
+        "type": "gst",
+        "rate": "0.05"
+      }
+    ],
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "checked": "2026-12-08",
+    "note": "Alberta charges 5% GST and no PST per the CRA rates table."
+  },
+  {
+    "id": "ca-nt-domestic-b2c",
+    "tags": [
+      "ca-nt"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-NT"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-NT"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "5.00",
+    "expected_rates": [
+      {
+        "type": "gst",
+        "rate": "0.05"
+      }
+    ],
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "checked": "2026-12-08",
+    "note": "Northwest Territories charges 5% GST and no PST per the CRA rates table."
+  },
+  {
+    "id": "ca-nu-domestic-b2c",
+    "tags": [
+      "ca-nu"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-NU"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-NU"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "5.00",
+    "expected_rates": [
+      {
+        "type": "gst",
+        "rate": "0.05"
+      }
+    ],
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "checked": "2026-12-08",
+    "note": "Nunavut charges 5% GST and no PST per the CRA rates table."
+  },
+  {
+    "id": "ca-yt-domestic-b2c",
+    "tags": [
+      "ca-yt"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-YT"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-YT"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "5.00",
+    "expected_rates": [
+      {
+        "type": "gst",
+        "rate": "0.05"
+      }
+    ],
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "checked": "2026-12-08",
+    "note": "Yukon charges 5% GST and no PST per the CRA rates table."
+  },
+  {
+    "id": "ca-on-domestic-b2c",
+    "tags": [
+      "ca-on"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-ON"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-ON"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "13.00",
+    "expected_rates": [
+      {
+        "type": "hst",
+        "rate": "0.13"
+      }
+    ],
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "checked": "2026-12-08",
+    "note": "Ontario charges 13% HST per the CRA rates table."
+  },
+  {
+    "id": "ca-nb-domestic-b2c",
+    "tags": [
+      "ca-nb"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-NB"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-NB"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "15.00",
+    "expected_rates": [
+      {
+        "type": "hst",
+        "rate": "0.15"
+      }
+    ],
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "checked": "2026-12-08",
+    "note": "New Brunswick charges 15% HST per the CRA rates table."
+  },
+  {
+    "id": "ca-nl-domestic-b2c",
+    "tags": [
+      "ca-nl"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-NL"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-NL"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "15.00",
+    "expected_rates": [
+      {
+        "type": "hst",
+        "rate": "0.15"
+      }
+    ],
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "checked": "2026-12-08",
+    "note": "Newfoundland and Labrador charges 15% HST per the CRA rates table."
+  },
+  {
+    "id": "ca-pe-domestic-b2c",
+    "tags": [
+      "ca-pe"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-PE"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-PE"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "15.00",
+    "expected_rates": [
+      {
+        "type": "hst",
+        "rate": "0.15"
+      }
+    ],
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "checked": "2026-12-08",
+    "note": "Prince Edward Island charges 15% HST per the CRA rates table."
+  },
+  {
+    "id": "ca-ns-domestic-b2c",
+    "tags": [
+      "ca-ns"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-NS"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-NS"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "14.00",
+    "expected_rates": [
+      {
+        "type": "hst",
+        "rate": "0.14"
+      }
+    ],
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "checked": "2026-12-08",
+    "note": "Nova Scotia charges 14% HST per the CRA rates table."
+  },
+  {
+    "id": "ca-bc-domestic-b2c",
+    "tags": [
+      "ca-bc"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-BC"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-BC"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "12.00",
+    "expected_rates": [
+      {
+        "type": "gst",
+        "rate": "0.05"
+      },
+      {
+        "type": "pst",
+        "rate": "0.07"
+      }
+    ],
+    "source_url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst",
+    "checked": "2026-12-08",
+    "note": "British Columbia PST is 7% per the BC government page; GST 5% per CRA."
+  },
+  {
+    "id": "ca-mb-domestic-b2c",
+    "tags": [
+      "ca-mb"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-MB"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-MB"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "12.00",
+    "expected_rates": [
+      {
+        "type": "gst",
+        "rate": "0.05"
+      },
+      {
+        "type": "pst",
+        "rate": "0.07"
+      }
+    ],
+    "source_url": "https://www.gov.mb.ca/finance/taxation/taxes/retail.html",
+    "checked": "2026-12-08",
+    "note": "Manitoba retail sales tax is 7% per the Manitoba government page; GST 5% per CRA."
+  },
+  {
+    "id": "ca-sk-domestic-b2c",
+    "tags": [
+      "ca-sk"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-SK"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-SK"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "11.00",
+    "expected_rates": [
+      {
+        "type": "gst",
+        "rate": "0.05"
+      },
+      {
+        "type": "pst",
+        "rate": "0.06"
+      }
+    ],
+    "source_url": "https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax",
+    "checked": "2026-12-08",
+    "note": "Saskatchewan PST is 6% per the Saskatchewan government page; GST 5% per CRA."
+  },
+  {
+    "id": "ca-qc-domestic-b2c",
+    "tags": [
+      "ca-qc"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-QC"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-QC"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "14.98",
+    "expected_rates": [
+      {
+        "type": "gst",
+        "rate": "0.05"
+      },
+      {
+        "type": "qst",
+        "rate": "0.09975"
+      }
+    ],
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "checked": "2026-12-08",
+    "note": "Quebec charges 5% GST and 9.975% QST per the CRA rates table."
+  },
+  {
+    "id": "ca-bc-on-b2c-above",
+    "tags": [
+      "ca-interprovincial"
+    ],
+    "source": {
+      "country": "CA",
+      "region": "CA-BC"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-ON"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "13.00",
+    "expected_rates": [
+      {
+        "type": "hst",
+        "rate": "0.13"
+      }
+    ],
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html",
+    "checked": "2026-12-08",
+    "note": "Goods delivered to Ontario take 13% HST because the place of supply is Ontario (CRA example 1)."
+  },
+  {
+    "id": "us-ca-in-state-b2c",
+    "tags": [
+      "us-in-state"
+    ],
+    "source": {
+      "country": "US",
+      "region": "US-CA"
+    },
+    "destination": {
+      "country": "US",
+      "region": "US-CA"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "7.25",
+    "expected_rates": [
+      {
+        "type": "state_sales_tax",
+        "rate": "0.0725"
+      }
+    ],
+    "source_url": "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+    "checked": "2026-12-08",
+    "note": "CDTFA statewide rate 7.25%; district taxes (0.10% to 2.00%) are out of scope for the library."
+  },
+  {
+    "id": "us-tx-in-state-b2c",
+    "tags": [
+      "us-in-state"
+    ],
+    "source": {
+      "country": "US",
+      "region": "US-TX"
+    },
+    "destination": {
+      "country": "US",
+      "region": "US-TX"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "6.25",
+    "expected_rates": [
+      {
+        "type": "state_sales_tax",
+        "rate": "0.0625"
+      }
+    ],
+    "source_url": "https://comptroller.texas.gov/taxes/sales/",
+    "checked": "2026-12-08",
+    "note": "Texas state sales tax 6.25%; local taxes up to 2% are out of scope for the library."
+  },
+  {
+    "id": "us-ca-tx-b2c-above",
+    "tags": [
+      "us-interstate-above"
+    ],
+    "source": {
+      "country": "US",
+      "region": "US-CA"
+    },
+    "destination": {
+      "country": "US",
+      "region": "US-TX"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "6.25",
+    "expected_rates": [
+      {
+        "type": "state_sales_tax",
+        "rate": "0.0625"
+      }
+    ],
+    "source_url": "https://comptroller.texas.gov/taxes/sales/",
+    "checked": "2026-12-08",
+    "note": "A remote seller over the USD 500,000 safe harbor (remote-sellers page) collects the 6.25% state tax."
+  },
+  {
+    "id": "us-ca-tx-b2c-below",
+    "tags": [
+      "us-interstate-below"
+    ],
+    "source": {
+      "country": "US",
+      "region": "US-CA"
+    },
+    "destination": {
+      "country": "US",
+      "region": "US-TX"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://comptroller.texas.gov/taxes/sales/remote-sellers.php",
+    "checked": "2026-12-08",
+    "note": "Remote sellers under the USD 500,000 safe harbor are not required to collect Texas tax."
+  },
+  {
+    "id": "us-tx-ca-b2c-below",
+    "tags": [
+      "us-interstate-below"
+    ],
+    "source": {
+      "country": "US",
+      "region": "US-TX"
+    },
+    "destination": {
+      "country": "US",
+      "region": "US-CA"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://cdtfa.ca.gov/industry/wayfair/frequently-asked-questions.htm",
+    "checked": "2026-12-08",
+    "note": "Remote sellers at or under USD 500,000 of California sales are not required to register or collect."
+  },
+  {
+    "id": "us-ca-in-state-b2b-certificate",
+    "tags": [
+      "us-b2b-certificate"
+    ],
+    "source": {
+      "country": "US",
+      "region": "US-CA"
+    },
+    "destination": {
+      "country": "US",
+      "region": "US-CA"
+    },
+    "transaction": "b2b",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": true,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://cdtfa.ca.gov/lawguides/vol1/sutr/1668.html",
+    "checked": "2026-12-08",
+    "note": "A sale for resale is not subject to sales tax when a valid resale certificate is taken (Regulation 1668)."
+  },
+  {
+    "id": "us-ca-tx-b2b-certificate",
+    "tags": [
+      "us-b2b-certificate"
+    ],
+    "source": {
+      "country": "US",
+      "region": "US-CA"
+    },
+    "destination": {
+      "country": "US",
+      "region": "US-TX"
+    },
+    "transaction": "b2b",
+    "digital": false,
+    "seller_status": "above_threshold",
+    "resale_certificate": true,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://comptroller.texas.gov/taxes/sales/faq/resale.php",
+    "checked": "2026-12-08",
+    "note": "An item bought for resale is exempt when the seller accepts a completed Form 01-339."
+  },
+  {
+    "id": "gcc-ae-sa-digital-b2c",
+    "tags": [
+      "gcc"
+    ],
+    "source": {
+      "country": "AE"
+    },
+    "destination": {
+      "country": "SA"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "15.00",
+    "source_url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Electronic-Commerce-under-VAT-Provisions.pdf",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier of e-services to an unregistered customer in the Kingdom applies 15% VAT."
+  },
+  {
+    "id": "gcc-sa-ae-digital-b2c",
+    "tags": [
+      "gcc"
+    ],
+    "source": {
+      "country": "SA"
+    },
+    "destination": {
+      "country": "AE"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "5.00",
+    "source_url": "https://tax.gov.ae/DataFolder/Files/Pdf/E-Commerce%20-%20VAT%20Guide%20-%20EN%20-%2009%2008%202020.pdf",
+    "checked": "2026-12-08",
+    "note": "E-services used in the UAE by an unregistered customer take 5% VAT, accounted for by the supplier."
+  },
+  {
+    "id": "gcc-sa-domestic-b2c",
+    "tags": [
+      "sa-domestic"
+    ],
+    "source": {
+      "country": "SA"
+    },
+    "destination": {
+      "country": "SA"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "15.00",
+    "source_url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Electronic-Commerce-under-VAT-Provisions.pdf",
+    "checked": "2026-12-08",
+    "note": "A Saudi supplier of e-services used in the Kingdom applies VAT at 15%."
+  },
+  {
+    "id": "th-domestic-b2c",
+    "tags": [
+      "thailand"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "TH"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "7.00",
+    "source_url": "https://www.rd.go.th/fileadmin/user_upload/news/2569thai/news19_2569.pdf",
+    "checked": "2026-12-08",
+    "note": "Revenue Department news 19/2569: VAT on goods and services stays at 7% through 30 September 2027."
+  },
+  {
+    "id": "digital-gb-b2c",
+    "tags": [
+      "digital-GB"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "GB"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "20.00",
+    "source_url": "https://www.gov.uk/vat-rates",
+    "checked": "2026-12-08",
+    "note": "GOV.UK lists the standard VAT rate as 20% for most goods and services."
+  },
+  {
+    "id": "digital-tr-b2c",
+    "tags": [
+      "digital-TR"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "TR"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "20.00",
+    "source_url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf",
+    "checked": "2026-12-08",
+    "note": "GIB consolidated rate decree 2007/13033 Article 1(a): general KDV rate 20% since 10 July 2023 (Presidential Decision 7346)."
+  },
+  {
+    "id": "digital-ru-b2c",
+    "tags": [
+      "digital-RU"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "RU"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "22.00",
+    "source_url": "https://www.nalog.gov.ru/rn77/taxation/taxes/nds/",
+    "checked": "2026-12-08",
+    "note": "FNS page states the basic VAT rate of 22% applies in all other cases (Tax Code art. 164(3)); Tax Code art. 174.2 has foreign e-service providers compute tax on a tax-inclusive price, so 22.00 assumes 100.00 is net."
+  },
+  {
+    "id": "digital-ge-b2c",
+    "tags": [
+      "digital-GE"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "GE"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.00",
+    "source_url": "https://www.rs.ge/Media/Default/%E1%83%99%E1%83%90%E1%83%9C%E1%83%9D%E1%83%9C%E1%83%9B%E1%83%93%E1%83%94%E1%83%91%E1%83%9A%E1%83%9D%E1%83%91%E1%83%90/%E1%83%99%E1%83%90%E1%83%9C%E1%83%9D%E1%83%9C%E1%83%94%E1%83%91%E1%83%98/tax%20code.pdf",
+    "checked": "2026-12-08",
+    "note": "Revenue Service English Tax Code, Article 169(1)(a): VAT rate 18% of taxable turnover; the PDF is a 2020 translation."
+  },
+  {
+    "id": "digital-am-b2c",
+    "tags": [
+      "digital-AM"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "AM"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "20.00",
+    "source_url": "https://www.arlis.am/en/acts/205620",
+    "checked": "2026-12-08",
+    "note": "Tax Code Article 63(1) on ARLIS: VAT calculated at the rate of 20%."
+  },
+  {
+    "id": "digital-kz-b2c",
+    "tags": [
+      "digital-KZ"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "KZ"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "16.00",
+    "source_url": "https://old.adilet.zan.kz/rus/docs/K2500000214",
+    "checked": "2026-12-08",
+    "note": "Tax Code 2026 Article 503(1) on Adilet: VAT rate 16% unless the article provides otherwise; the 5%/10% reduced rates cover medicines, medical services and domestic periodicals only."
+  },
+  {
+    "id": "digital-xk-b2c",
+    "tags": [
+      "digital-XK"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "XK"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.00",
+    "source_url": "https://www.atk-ks.org/en/furnizimet-elektronike/sherbimet-digjitale-nga-kompanite-e-huaja/",
+    "checked": "2026-12-08",
+    "note": "TAK page on digital services by foreign companies: the standard VAT rate of 18% applies."
+  },
+  {
+    "id": "digital-mk-b2c",
+    "tags": [
+      "digital-MK"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "MK"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.00",
+    "source_url": "https://arhiva.finance.gov.mk/wp-content/uploads/2009/02/zakon-za_ddv_2017-1.pdf",
+    "checked": "2026-12-08",
+    "note": "Ministry of Finance consolidated VAT Law (2017), Articles 28 and 29: general rate 18%."
+  },
+  {
+    "id": "digital-kr-b2c",
+    "tags": [
+      "digital-KR"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "KR"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "10.00",
+    "source_url": "https://elaw.klri.re.kr/eng_mobile/viewer.do?hseq=64490&type=part&key=20",
+    "checked": "2026-12-08",
+    "note": "KLRI English VAT Act Article 30: the value-added tax rate shall be 10 percent."
+  },
+  {
+    "id": "digital-in-b2c",
+    "tags": [
+      "digital-IN"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "IN"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.00",
+    "source_url": "https://www.gstcouncil.gov.in/sites/default/files/2024-02/8-rate_notification-igst-01.04.2019.pdf",
+    "checked": "2026-12-08",
+    "note": "GST Council consolidated Notification 8/2017-Integrated Tax (Rate), entry 22(ii) Heading 9984 information supply services other than e-books: IGST 18%; consolidation is as of 1 April 2019."
+  },
+  {
+    "id": "digital-no-b2c",
+    "tags": [
+      "digital-NO"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "NO"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "25.00",
+    "source_url": "https://www.skatteetaten.no/en/rates/value-added-tax/",
+    "checked": "2026-12-08",
+    "note": "Skatteetaten lists the normal VAT rate as 25%."
+  },
+  {
+    "id": "digital-ch-b2c",
+    "tags": [
+      "digital-CH"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "CH"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "8.10",
+    "source_url": "https://www.estv.admin.ch/en/vat-rates-switzerland",
+    "checked": "2026-12-08",
+    "note": "FTA page states the normal VAT rate is 8.1%."
+  },
+  {
+    "id": "digital-li-b2c",
+    "tags": [
+      "digital-LI"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "LI"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "8.10",
+    "source_url": "https://www.llv.li/en/business/tax-duties-insurance/value-added-tax/vat-rates",
+    "checked": "2026-12-08",
+    "note": "LLV page: standard rate 8.1% valid from 1 January 2024."
+  },
+  {
+    "id": "digital-is-b2c",
+    "tags": [
+      "digital-IS"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "IS"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "24.00",
+    "source_url": "https://www.skatturinn.is/english/companies/value-added-tax/",
+    "checked": "2026-12-08",
+    "note": "Skatturinn states the standard rate of VAT in Iceland is 24%; electronic services to consumers fall under VOES."
+  },
+  {
+    "id": "digital-au-b2c",
+    "tags": [
+      "digital-AU"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "AU"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "10.00",
+    "source_url": "https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst",
+    "checked": "2026-12-08",
+    "note": "business.gov.au states GST is a tax of 10% on most goods, services and other items sold or consumed in Australia."
+  },
+  {
+    "id": "digital-nz-b2c",
+    "tags": [
+      "digital-NZ"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "NZ"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "15.00",
+    "source_url": "https://www.ird.govt.nz/gst",
+    "checked": "2026-12-08",
+    "note": "IRD states GST is charged at a rate of 15%."
+  },
+  {
+    "id": "digital-jp-b2c",
+    "tags": [
+      "digital-JP"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "JP"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "10.00",
+    "source_url": "https://www.nta.go.jp/english/taxes/consumption_tax/01.htm",
+    "checked": "2026-12-08",
+    "note": "NTA basic knowledge No.10: standard rate 10.0% from 1 October 2019 (national 7.8% plus local 2.2%)."
+  },
+  {
+    "id": "digital-sg-b2c",
+    "tags": [
+      "digital-SG"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "SG"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "9.00",
+    "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates",
+    "checked": "2026-12-08",
+    "note": "IRAS states the current GST rate in Singapore is 9% (since 1 January 2024)."
+  },
+  {
+    "id": "digital-my-b2c",
+    "tags": [
+      "digital-MY"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "MY"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "8.00",
+    "source_url": "https://mystods.customs.gov.my/storage/app/media/pdf/guide/guide-on-transitional-rules-for-the-change-in-st-rate-to-8-on-digital-service-provided-by-frp.pdf",
+    "checked": "2026-12-08",
+    "note": "RMCD guide: service tax (not VAT) on digital services by a foreign registered person is 8% from 1 March 2024."
+  },
+  {
+    "id": "digital-th-b2c",
+    "tags": [
+      "digital-TH"
+    ],
+    "source": {
+      "country": "DE"
+    },
+    "destination": {
+      "country": "TH"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "7.00",
+    "source_url": "https://www.rd.go.th/fileadmin/user_upload/news/2569thai/news19_2569.pdf",
+    "checked": "2026-12-08",
+    "note": "Revenue Department news 19/2569 states VAT stays at 7% to 30 September 2027 (Royal Decree No. 807: 6.3% plus the one-ninth local tax)."
+  },
+  {
+    "id": "digital-tw-b2c",
+    "tags": [
+      "digital-TW"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "TW"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "5.00",
+    "source_url": "https://www.etax.nat.gov.tw/etwmain/en/cbec-tax-area/business-tax/taxation-system-intro/q-and-a/Gz6MjlP",
+    "checked": "2026-12-08",
+    "note": "MOF eTax Q&A: the tax rate for an offshore electronic services business entity is 5%."
+  },
+  {
+    "id": "digital-kh-b2c",
+    "tags": [
+      "digital-KH"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "KH"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "10.00",
+    "source_url": "https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/b0766b9e-34c4-4bee-a0e1-8d33d7bcf2d5",
+    "checked": "2026-12-08",
+    "note": "GDT e-commerce VAT guide: VAT at 10% on digital goods and services supplied by non-residents to B2C customers."
+  },
+  {
+    "id": "digital-lk-b2c",
+    "tags": [
+      "digital-LK"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "LK"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.00",
+    "source_url": "https://www.ird.gov.lk/en/type%20of%20taxes/sitepages/value%20added%20tax%20(vat).aspx",
+    "checked": "2026-12-08",
+    "note": "IRD VAT page: standard rate 18% from 1 January 2024."
+  },
+  {
+    "id": "digital-cl-b2c",
+    "tags": [
+      "digital-CL"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "CL"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "19.00",
+    "source_url": "https://www.sii.cl/preguntas_frecuentes/iva_serv_digitales/001_200_7767.htm",
+    "checked": "2026-12-08",
+    "note": "SII FAQ states Law 21.210 applies IVA at 19% to remote services by non-resident providers, in force since 2020-06-01."
+  },
+  {
+    "id": "digital-co-b2c",
+    "tags": [
+      "digital-CO"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "CO"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "19.00",
+    "source_url": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm",
+    "checked": "2026-12-08",
+    "note": "Estatuto Tributario art. 468 (DIAN normograma) sets the general IVA rate at 19%; some services such as cloud computing are excluded under art. 476."
+  },
+  {
+    "id": "digital-pe-b2c",
+    "tags": [
+      "digital-PE"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "PE"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.00",
+    "source_url": "https://orientacion.sunat.gob.pe/3053-concepto-tasa-y-operaciones-gravadas-igv-empresas",
+    "checked": "2026-12-08",
+    "note": "SUNAT states the applicable rate is 18% (15.5% IGV plus 2.5% IPM in 2026 under Ley 32387); the digital services page says the IGV rate applies to the full sale value."
+  },
+  {
+    "id": "digital-bs-b2c",
+    "tags": [
+      "digital-BS"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "BS"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "10.00",
+    "source_url": "https://inlandrevenue.finance.gov.bs/value-added-tax/about-vat/",
+    "checked": "2026-12-08",
+    "note": "Inland Revenue states a standard VAT rate of 10% and a zero rate."
+  },
+  {
+    "id": "digital-ke-b2c",
+    "tags": [
+      "digital-KE"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "KE"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "16.00",
+    "source_url": "https://www.kra.go.ke/helping-tax-payers/faqs/vat-on-digital-marketplace-supply",
+    "checked": "2026-12-08",
+    "note": "KRA FAQ states digital marketplace supplies are taxed at 16% under section 5(2)(b) of the VAT Act."
+  },
+  {
+    "id": "digital-tz-b2c",
+    "tags": [
+      "digital-TZ"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "TZ"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.00",
+    "source_url": "https://www.tra.go.tz/page/value-added-tax-vat",
+    "checked": "2026-12-08",
+    "note": "TRA states the standard VAT rate is 18% for supplies in Mainland Tanzania; Zanzibar is administered separately."
+  },
+  {
+    "id": "digital-ma-b2c",
+    "tags": [
+      "digital-MA"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "MA"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "20.00",
+    "source_url": "https://www.tax.gov.ma/wps/portal/DGI/Vos-impots-procedures/Taxe-sur-la-valeur-ajoutee/!ut/p/z0/theme.html",
+    "checked": "2026-12-08",
+    "note": "DGI states the taux normal of TVA is 20%; non-resident digital services are taxed under CGI art. 115 bis with registration open since 2026-06-11."
+  },
+  {
+    "id": "digital-ci-b2c",
+    "tags": [
+      "digital-CI"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "CI"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.00",
+    "source_url": "https://www.dgi.gouv.ci/assets/documents/note_explicative_03949_version_anglaise.pdf",
+    "checked": "2026-12-08",
+    "note": "DGI explanatory note 03949 (October 2023) states VAT on digital services by non-resident platforms is due at 18%."
+  },
+  {
+    "id": "digital-sn-b2c",
+    "tags": [
+      "digital-SN"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "SN"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.00",
+    "source_url": "https://www.dgid.sn/storage/uploads/2024/07/Order-GTC-355-Digital-VAT-DEFINITIVE-VERSION.pdf",
+    "checked": "2026-12-08",
+    "note": "DGID order implementing CGI art. 355 bis states the applicable rate is 18%, effective 2024-07-01."
+  },
+  {
+    "id": "digital-ae-b2c",
+    "tags": [
+      "digital-AE"
+    ],
+    "source": {
+      "country": "DE"
+    },
+    "destination": {
+      "country": "AE"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "5.00",
+    "source_url": "https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/",
+    "checked": "2026-12-08",
+    "note": "Ministry of Finance states VAT was introduced on 2018-01-01 at a standard rate of 5%."
+  },
+  {
+    "id": "digital-sa-b2c",
+    "tags": [
+      "digital-SA"
+    ],
+    "source": {
+      "country": "DE"
+    },
+    "destination": {
+      "country": "SA"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "15.00",
+    "source_url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Electronic-Commerce-under-VAT-Provisions.pdf",
+    "checked": "2026-12-08",
+    "note": "ZATCA e-commerce guideline (Issue 2, 2026) applies VAT at 15% in its examples and taxes electronic services where used; the rate has been 15% since 2020-07-01."
+  },
+  {
+    "id": "digital-om-b2c",
+    "tags": [
+      "digital-OM"
+    ],
+    "source": {
+      "country": "DE"
+    },
+    "destination": {
+      "country": "OM"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "5.00",
+    "source_url": "https://tms.taxoman.gov.om/portal/documents/20126/1414820/VAT+Taxpayer+Guide+(Electronic+Commerce).pdf/70d52b04-4177-2fe8-2d1c-836d6d831466?t=1733169614944",
+    "checked": "2026-12-08",
+    "note": "Tax Authority e-commerce guide states all electronically supplied services supplied in Oman are subject to VAT at the standard rate of 5%."
+  },
+  {
+    "id": "digital-ca-b2c",
+    "tags": [
+      "digital-CA"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-ON"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "13.00",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "checked": "2026-12-08",
+    "note": "CRA rates table lists Ontario HST at 13%, unchanged since 2013; simplified-regime registrants charge the rate of the consumer's province."
+  },
+  {
+    "id": "digital-za-b2c",
+    "tags": [
+      "digital-ZA"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "ZA"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "15.00",
+    "source_url": "https://www.sars.gov.za/types-of-tax/value-added-tax/",
+    "checked": "2026-12-08",
+    "note": "SARS states the standard rate is 15%; the planned rises to 15.5% (2025-05-01) and 16% (2026-04-01) were reversed."
+  },
+  {
+    "id": "digital-ug-b2c",
+    "tags": [
+      "digital-UG"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "UG"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.00",
+    "source_url": "https://ura.go.ug/en/ura-taps-into-the-digital-economy-to-increase-revenue-collection/",
+    "checked": "2026-12-08",
+    "note": "URA states non-resident providers of electronic services charge VAT at 18% since 2021-07-01."
+  },
+  {
+    "id": "digital-zw-b2c",
+    "tags": [
+      "digital-ZW"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "ZW"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "15.50",
+    "source_url": "https://www.zimra.co.zw/public-notices?download=4441%3Apublic-notice-07-of-2026-change-of-vat-rate-on-submission-of-return-category-a",
+    "checked": "2026-12-08",
+    "note": "ZIMRA Public Notice 07 of 2026 states the VAT rate changed from 15% to 15.5% effective 2026-01-01; Public Notice 05 of 2026 still quotes a 3/23 tax fraction for registered suppliers."
+  },
+  {
+    "id": "digital-mu-b2c",
+    "tags": [
+      "digital-MU"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "MU"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "15.00",
+    "source_url": "https://www.mra.mu/index.php/eservices1/vat-eservices/vat-on-digital-or-electronic-services-from-foreign-suppliers",
+    "checked": "2026-12-08",
+    "note": "MRA states digital and electronic services from foreign suppliers are subject to VAT at 15% from 2026-01-01; the page predates the Finance Act 2026 threshold changes."
+  },
+  {
+    "id": "digital-eg-b2c",
+    "tags": [
+      "digital-EG"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "EG"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "above_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "14.00",
+    "source_url": "https://www.eta.gov.eg/sites/default/files/2023-03/digital-service-guide-english.pdf",
+    "checked": "2026-12-08",
+    "note": "ETA guide (2023) states non-resident simplified registrants pay VAT on remote services to consumers at the 14% standard rate; professional and consultancy services at 10%."
+  },
+  {
+    "id": "digital-uz-b2c",
+    "tags": [
+      "digital-UZ"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "UZ"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "12.00",
+    "source_url": "https://lex.uz/ru/docs/4674893",
+    "checked": "2026-12-08",
+    "note": "Tax Code Article 258 sets the VAT rate at 12 percent, in force since 2023-01-01."
+  },
+  {
+    "id": "digital-au-b2c-below-threshold",
+    "tags": [
+      "below-threshold-AU"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "AU"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://business.gov.au/finance/tax/international-tax",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (AUD 75,000 GST turnover from Australia-connected sales (12 months)) is not required to register and charge."
+  },
+  {
+    "id": "digital-ca-b2c-below-threshold",
+    "tags": [
+      "below-threshold-CA"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "CA",
+      "region": "CA-ON"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/digital-economy-gsthst/find-out-need-register/cross-border-threshold-amounts.html",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (CAD 30,000 of taxable supplies of digital products/services to Canadian consumers in any 12 months) is not required to register and charge."
+  },
+  {
+    "id": "digital-ch-b2c-below-threshold",
+    "tags": [
+      "below-threshold-CH"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "CH"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.estv.admin.ch/en/questions-answers-vat",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (CHF 100,000 worldwide turnover per year) is not required to register and charge."
+  },
+  {
+    "id": "digital-eg-b2c-below-threshold",
+    "tags": [
+      "below-threshold-EG"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "EG"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.eta.gov.eg/sites/default/files/2023-03/digital-service-guide-english.pdf",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (EGP 500,000 of remote-service sales in any 12 months (professional and consultancy services: from the first sale)) is not required to register and charge."
+  },
+  {
+    "id": "digital-is-b2c-below-threshold",
+    "tags": [
+      "below-threshold-IS"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "IS"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.skatturinn.is/english/companies/value-added-tax/",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (ISK 2,000,000 of sales to Icelandic buyers in 12 months) is not required to register and charge."
+  },
+  {
+    "id": "digital-jp-b2c-below-threshold",
+    "tags": [
+      "below-threshold-JP"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "JP"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.nta.go.jp/english/taxes/consumption_tax/0024006-219.pdf",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (JPY 10 million of taxable sales (B2C electronic services into Japan) in the base period) is not required to register and charge."
+  },
+  {
+    "id": "digital-kh-b2c-below-threshold",
+    "tags": [
+      "below-threshold-KH"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "KH"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/b0766b9e-34c4-4bee-a0e1-8d33d7bcf2d5",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (KHR 250 million annual turnover, or KHR 60 million in any 3 consecutive months of the calendar year) is not required to register and charge."
+  },
+  {
+    "id": "digital-li-b2c-below-threshold",
+    "tags": [
+      "below-threshold-LI"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "LI"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.llv.li/en/national-administration/fiscal-authority/value-added-tax/who-is-subject-to-vat-",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (CHF 100,000 worldwide turnover per year) is not required to register and charge."
+  },
+  {
+    "id": "digital-lk-b2c-below-threshold",
+    "tags": [
+      "below-threshold-LK"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "LK"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.ird.gov.lk/en/Lists/Latest%20News%20%20Notices/Attachments/799/PN_VAT_2026-03_New_E.pdf",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (LKR 60 million in any 12 consecutive months, or LKR 15 million in any quarter) is not required to register and charge."
+  },
+  {
+    "id": "digital-mu-b2c-below-threshold",
+    "tags": [
+      "below-threshold-MU"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "MU"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.mra.mu/download/VATAct.pdf",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (MUR 3 million annual turnover of taxable supplies) is not required to register and charge."
+  },
+  {
+    "id": "digital-my-b2c-below-threshold",
+    "tags": [
+      "below-threshold-MY"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "MY"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://mystods.customs.gov.my/storage/app/media/pdf/guide/Guide%20on%20Digital%20Service_V2.1_01022021.pdf",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (MYR 500,000 of digital services to Malaysian consumers in 12 months) is not required to register and charge."
+  },
+  {
+    "id": "digital-no-b2c-below-threshold",
+    "tags": [
+      "below-threshold-NO"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "NO"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.skatteetaten.no/globalassets/bedrift-og-organisasjon/voec/voec-guidelines-mars-2024.pdf",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (NOK 50,000 of sales to Norwegian consumers in 12 months) is not required to register and charge."
+  },
+  {
+    "id": "digital-nz-b2c-below-threshold",
+    "tags": [
+      "below-threshold-NZ"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "NZ"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.ird.govt.nz/gst/gst-for-overseas-businesses/supplying-remote-services-into-new-zealand",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (NZD 60,000 of supplies to New Zealand customers in the last or next 12 months) is not required to register and charge."
+  },
+  {
+    "id": "digital-sg-b2c-below-threshold",
+    "tags": [
+      "below-threshold-SG"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "SG"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (SGD 1 million global turnover AND SGD 100,000 of B2C remote services/low-value goods to Singapore (calendar year, or expected in next 12 months)) is not required to register and charge."
+  },
+  {
+    "id": "digital-th-b2c-below-threshold",
+    "tags": [
+      "below-threshold-TH"
+    ],
+    "source": {
+      "country": "DE"
+    },
+    "destination": {
+      "country": "TH"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.boi.go.th/upload/content/guidebook_617a70536ae5d.pdf",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (THB 1.8 million of e-service income from Thai non-VAT registrants per calendar year (cash basis)) is not required to register and charge."
+  },
+  {
+    "id": "digital-tw-b2c-below-threshold",
+    "tags": [
+      "below-threshold-TW"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "TW"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.etax.nat.gov.tw/etwmain/en/cbec-tax-area/business-tax/taxation-system-intro/q-and-a/OgevYEJ",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (TWD 600,000 of annual e-service sales to Taiwanese individuals (previous or current year)) is not required to register and charge."
+  },
+  {
+    "id": "digital-ug-b2c-below-threshold",
+    "tags": [
+      "below-threshold-UG"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "UG"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://ura.go.ug/en/ura-taps-into-the-digital-economy-to-increase-revenue-collection/",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (UGX 37.5 million of electronic services to non-registered persons in any 3 consecutive months (UGX 150 million a year)) is not required to register and charge."
+  },
+  {
+    "id": "digital-za-b2c-below-threshold",
+    "tags": [
+      "below-threshold-ZA"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "ZA"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.sars.gov.za/types-of-tax/value-added-tax/register-for-vat/",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (ZAR 2.3 million of electronic services supplied in South Africa in any 12 months) is not required to register and charge."
+  },
+  {
+    "id": "digital-zw-b2c-below-threshold",
+    "tags": [
+      "below-threshold-ZW"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "ZW"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": "below_threshold",
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "0.00",
+    "source_url": "https://www.zimra.co.zw/public-notices?download=4438%3Apublic-notice-05-of-2026-digital-services-tax-vat",
+    "checked": "2026-12-08",
+    "note": "A non-resident supplier below the registration threshold (USD 25,000 of taxable supplies in any 12 months) is not required to register and charge."
+  },
+  {
+    "id": "digital-mx-b2c",
+    "tags": [
+      "digital-MX"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "MX"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "16.00",
+    "source_url": "https://www.gob.mx/cms/uploads/attachment/file/715901/LEY_DEL_IMPUESTO_AL_VALOR_AGREGADO.pdf",
+    "checked": "2026-12-09",
+    "note": "Ley del IVA article 1 sets the rate at 16%; article 18-D makes non-resident suppliers of digital services register and charge it, in force since 2020-06-01."
+  },
+  {
+    "id": "digital-bh-b2c",
+    "tags": [
+      "digital-BH"
+    ],
+    "source": {
+      "country": "TH"
+    },
+    "destination": {
+      "country": "BH"
+    },
+    "transaction": "b2c",
+    "digital": true,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "10.00",
+    "source_url": "https://www.lloc.gov.bh/Legislation/HTM/K3321",
+    "checked": "2026-12-09",
+    "note": "Law 33/2021 sets the VAT rate at 10% from 2022-01-01; Decree-Law 48/2018 article 29 makes non-residents register regardless of the value of their supplies."
+  },
+  {
+    "id": "levy-cm-domestic-b2c",
+    "tags": [
+      "levy-CM"
+    ],
+    "source": {
+      "country": "CM"
+    },
+    "destination": {
+      "country": "CM"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "19.25",
+    "expected_rates": [
+      {
+        "type": "vat",
+        "rate": "0.175"
+      },
+      {
+        "type": "levy",
+        "rate": "0.0175",
+        "name": "CAC"
+      }
+    ],
+    "source_url": "https://www.impots.cm/sites/default/files/documents/FICHE%20TVA.pdf",
+    "checked": "2026-12-15",
+    "note": "The DGI's VAT fact sheet gives the general rate as 19.25%, a 17.5% rate plus centimes additionnels communaux of 10% of it."
+  },
+  {
+    "id": "levy-cg-domestic-b2c",
+    "tags": [
+      "levy-CG"
+    ],
+    "source": {
+      "country": "CG"
+    },
+    "destination": {
+      "country": "CG"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "18.90",
+    "expected_rates": [
+      {
+        "type": "vat",
+        "rate": "0.18"
+      },
+      {
+        "type": "levy",
+        "rate": "0.009",
+        "name": "Centimes additionnels"
+      }
+    ],
+    "source_url": "https://www.sgg.cg/JO/2023/congo-jo-2023-06-sp.pdf",
+    "checked": "2026-12-15",
+    "note": "The 2024 finance law sets VAT at 18% (article 22) and centimes additionnels at 5% of the VAT collected (article 38 A)."
+  },
+  {
+    "id": "levy-gh-domestic-b2c",
+    "tags": [
+      "levy-GH"
+    ],
+    "source": {
+      "country": "GH"
+    },
+    "destination": {
+      "country": "GH"
+    },
+    "transaction": "b2c",
+    "digital": false,
+    "seller_status": null,
+    "resale_certificate": false,
+    "vat_rate": null,
+    "agreement": null,
+    "amount": "100.00",
+    "expected_tax": "20.00",
+    "expected_rates": [
+      {
+        "type": "vat",
+        "rate": "0.15"
+      },
+      {
+        "type": "levy",
+        "rate": "0.025",
+        "name": "NHIL"
+      },
+      {
+        "type": "levy",
+        "rate": "0.025",
+        "name": "GETFund"
+      }
+    ],
+    "source_url": "https://gra.gov.gh/domestic-tax/tax-types/vat/",
+    "checked": "2026-12-15",
+    "note": "GRA states VAT 15%, NHIL 2.5% and GETFund Levy 2.5%, each on the value of the supply, under Act 1151 from 1 January 2026."
+  }
+]

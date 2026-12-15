@@ -28,37 +28,59 @@ jobs:
         id: summary
         run: |
           python3 - <<'PY'
-          import json
+          import datetime, json, os
           old = json.load(open("vat_rates.old.json"))
           new = json.load(open("vat_rates.json"))
-          keys = ["standard_rate", "reduced_rate", "reduced_rate_alt", "super_reduced_rate", "parking_rate"]
-          def flat(d):
+          fields = ["standard_rate", "reduced_rate", "reduced_rate_alt", "super_reduced_rate", "parking_rate", "type"]
+          def flat_region(v):
+              out = {k: v[k] for k in fields if k in v}
+              if "foreign_seller_digital" in v:
+                  out["foreign_seller_digital.rule"] = v["foreign_seller_digital"].get("rule")
+              if v.get("levies"):
+                  out["levies"] = "; ".join(f"{l['name']} {l['rate']} {l['base']}" for l in v["levies"])
+              return out
+          def regions(d):
               out = {}
               for cc, v in d.items():
-                  for k in keys:
-                      if k in v: out[(cc, k)] = v[k]
+                  out[cc] = flat_region(v)
                   for sc, sv in v.get("states", {}).items():
-                      for k in keys:
-                          if k in sv: out[(f"{cc}/{sc}", k)] = sv[k]
+                      out[sc] = flat_region(sv)
               return out
-          fo, fn = flat(old), flat(new)
-          changed = [(f"{cc} `{k}`", fo[(cc, k)], fn[(cc, k)]) for (cc, k) in fn if (cc, k) in fo and fn[(cc, k)] != fo[(cc, k)]]
-          added = sorted(set(new) - set(old))
-          removed = sorted(set(old) - set(new))
-          lines = ["Automated check detected upstream tax rate changes.", "",
-                   "Sources:",
-                   "- node-sales-tax (`sales_tax_rates.json`)",
-                   "- eu-vat-rates (`rates.json`)", ""]
+          ro, rn = regions(old), regions(new)
+          show = lambda x: "absent" if x is None else json.dumps(x)
+          changed = []
+          for r in sorted(set(ro) & set(rn)):
+              for k in sorted(set(ro[r]) | set(rn[r])):
+                  o, n = ro[r].get(k), rn[r].get(k)
+                  if o != n:
+                      changed.append(f"| {r} | `{k}` | {show(o)} | {show(n)} |")
+          added = sorted(set(rn) - set(ro))
+          removed = sorted(set(ro) - set(rn))
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          lines = ["Automated regeneration of `vat_rates.json` from upstream sources.", "",
+                   "Sources, applied in order:",
+                   "- node-sales-tax: https://github.com/valeriansaliou/node-sales-tax/raw/master/res/sales_tax_rates.json",
+                   f"- European Commission TEDB VAT service (EU members, `situationOn` {today}): https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl",
+                   "- `rate_overrides.json` in this repository", ""]
           if changed:
-              lines += ["| Region | Was | Now |", "|---|---|---|"]
-              lines += [f"| {r} | {o} | {n} |" for r, o, n in sorted(changed)]
-              lines.append("")
+              lines += [f"Changed values ({len(changed)}):", "",
+                        "| Region | Field | Was | Now |", "|---|---|---|---|"] + changed + [""]
+          else:
+              lines += ["No rate, `type`, `levies` or `foreign_seller_digital.rule` value changed.", ""]
           if added:
-              lines.append(f"Countries added upstream: {', '.join(added)}")
+              lines += [f"Regions added: {', '.join(added)}", ""]
           if removed:
-              lines.append(f"Countries removed upstream: {', '.join(removed)}")
-          lines += ["", "Review the diff, then update any hardcoded rate assertions in `src/calculation_test.rs` before merging."]
-          open("pr-body.md", "w").write("\n".join(lines))
+              lines += [f"Regions removed: {', '.join(removed)}", ""]
+          report = open("override-report.txt").read().strip() if os.path.exists("override-report.txt") else None
+          if report is None:
+              lines += ["No override report was written.", ""]
+          elif report:
+              lines += ["Overrides in `rate_overrides.json` that equal what the lower layers produce:", "",
+                        "```", report, "```", ""]
+          else:
+              lines += ["No override is stale.", ""]
+          lines += ["Before merging, check `tests/reference_cases.json` and the hardcoded rate assertions in the tests against the new values."]
+          open("pr-body.md", "w").write("\n".join(lines) + "\n")
           PY
           rm vat_rates.old.json
 
